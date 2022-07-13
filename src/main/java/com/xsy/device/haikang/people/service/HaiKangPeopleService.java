@@ -56,7 +56,7 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
         }
         // 布防
         int armedHandle = PeopleFlowModule.setArmed(userId);
-        if (armedHandle > 0) {
+        if (armedHandle >= 0) {
             config.setArmedHandle(armedHandle);
         } else {
             throw new DeviceException(ip + ":" + port + "布防失败");

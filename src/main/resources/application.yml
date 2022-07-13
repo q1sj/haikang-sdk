@@ -3,4 +3,4 @@ server:
   port: 40566
 spring:
   profiles:
-    active: dev
+    active: test

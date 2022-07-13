@@ -28,12 +28,12 @@ public class ServiceTest {
 //        config.setUserId();
 //        config.setArmedHandle();
 //        config.setOnline();
-        config.setChannel(0);
-        config.setUsername("");
-        config.setPassword("");
+//        config.setChannel(0);
+        config.setUsername("admin");
+        config.setPassword("tl123456");
         config.setPosition(PeopleDevicePosition.entrance.name());
-        config.setIp("");
-        config.setPort(0);
+        config.setIp("44.45.0.30");
+        config.setPort(18097);
         config.setType(DeviceTypeEnum.people);
         config.setDirection(Direction.UP);
 

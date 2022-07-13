@@ -1,11 +1,3 @@
 logging:
   level:
     com.xsy: debug
-deviceConfigs:
-  list:
-    - ip: 127.0.0.1
-      port: 18097
-      username: admin
-      password: jd123456
-      deviceLocation: entrance
-      direction: UP
