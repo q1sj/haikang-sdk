@@ -1,0 +1,66 @@
+logging:
+  level:
+    com.xsy: debug
+device-configs:
+  list:
+    - ip: 33.64.42.95
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: UP
+      position: entrance
+    - ip: 33.64.42.92
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: UP
+      position: maleToilet
+    - ip: 33.64.42.94
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: UP
+      position: maleToilet
+    - ip: 33.64.42.96
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: UP
+      position: femaleToilet
+    - ip: 33.64.42.97
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: UP
+      position: femaleToilet
+#下行
+    - ip: 33.64.42.156
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: DOWN
+      position: entrance
+    - ip: 33.64.42.155
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: DOWN
+      position: maleToilet
+    - ip: 33.64.42.157
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: DOWN
+      position: maleToilet
+    - ip: 33.64.42.159
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: DOWN
+      position: femaleToilet
+    - ip: 33.64.42.161
+      port: 8000
+      username: admin
+      password: tl123456
+      direction: DOWN
+      position: femaleToilet

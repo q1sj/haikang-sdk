@@ -1,8 +1,10 @@
 package com.xsy;
 
+import com.xsy.device.config.DeviceConfigContext;
 import com.xsy.device.config.DeviceConfigService;
 import com.xsy.device.config.Direction;
 import com.xsy.device.config.people.PeopleDevicePosition;
+import com.xsy.device.haikang.people.config.DeviceConfigs;
 import com.xsy.device.haikang.people.config.HaiKangPeopleDeviceConfig;
 import com.xsy.device.haikang.people.service.HaiKangPeopleService;
 import com.xsy.device.haikang.people.service.PushHaiKangPeopleServiceImpl;
@@ -24,11 +26,15 @@ import org.springframework.test.context.junit4.SpringRunner;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class PushTest {
     @Autowired
+    private DeviceConfigs deviceConfigs;
+    @Autowired
     private DeviceConfigService<HaiKangPeopleDeviceConfig> deviceConfigService;
     @Autowired
     private HaiKangPeopleService haiKangPeopleService;
     @Autowired
     private PushHaiKangPeopleServiceImpl service;
+    @Autowired
+    private DeviceConfigContext deviceConfigContext;
 
     public void init() {
         SignatureConfig.setVersion("1.0.0");
@@ -42,10 +48,14 @@ public class PushTest {
     @Test
     public void push() {
         init();
-        HaiKangPeopleDeviceConfig config = new HaiKangPeopleDeviceConfig();
-        config.setDirection(Direction.UP);
-        config.setPosition(PeopleDevicePosition.entrance.name());
-        service.handleSingleFrame(config, 10, 10);
-        service.push();
+        HaiKangPeopleDeviceConfig config = deviceConfigs.getList().get(0);
+        this.service.handleSingleFrame(config, 10, 10);
+        this.service.push();
+    }
+
+    @Test
+    public void context(){
+        DeviceConfigService<HaiKangPeopleDeviceConfig> service = deviceConfigContext.getService(HaiKangPeopleDeviceConfig.class);
+        System.out.println(service);
     }
 }
