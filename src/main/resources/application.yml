@@ -1,6 +1,4 @@
-version: @project.version@-.@timestamp@
-server:
-  port: 40566
+version: @project.version@-@timestamp@
 spring:
   profiles:
-    active: test
+    active: dev

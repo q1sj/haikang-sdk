@@ -6,7 +6,11 @@
 
     <groupId>com.xsy</groupId>
     <artifactId>haikang-people</artifactId>
-    <version>1.0</version>
+    <packaging>pom</packaging>
+    <version>2.0</version>
+    <modules>
+        <module>push</module>
+    </modules>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -27,8 +31,6 @@
             <groupId>com.xsy</groupId>
             <artifactId>device-config</artifactId>
             <version>2.0-SNAPSHOT</version>
-            <scope>system</scope>
-            <systemPath>${basedir}/libs/device-config-2.0-SNAPSHOT.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -44,26 +46,16 @@
             <artifactId>spring-boot-configuration-processor</artifactId>
             <optional>true</optional>
         </dependency>
-        <dependency>
+        <!--<dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>fastjson</artifactId>
             <version>1.2.47</version>
-        </dependency>
+        </dependency>-->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>1.18.12</version>
             <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-lang3</artifactId>
-            <version>3.9</version>
-        </dependency>
-        <dependency>
-            <groupId>commons-codec</groupId>
-            <artifactId>commons-codec</artifactId>
-            <version>1.15</version>
         </dependency>
         <dependency>
             <groupId>jna</groupId>
