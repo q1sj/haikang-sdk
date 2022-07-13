@@ -1,13 +1,18 @@
 package com.xsy.device.haikang.people.config;
 
+import com.xsy.device.config.DeviceException;
 import com.xsy.device.haikang.people.sdk.callback.ExceptionCallback;
 import com.xsy.device.haikang.people.sdk.module.PeopleFlowModule;
 import com.xsy.device.haikang.people.service.HaiKangPeopleService;
+import com.xsy.device.haikang.people.service.SimpleHaiKangPeopleServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
+
+import java.util.List;
 
 /**
  * @author Q1sj
@@ -21,6 +26,8 @@ public class InitCommandLineRunner implements CommandLineRunner {
 
     @Autowired(required = false)
     private HaiKangPeopleService haiKangPeopleService;
+    @Autowired
+    private DeviceConfigs deviceConfigs;
 
     @Override
     public void run(String... args) throws Exception {
@@ -36,23 +43,20 @@ public class InitCommandLineRunner implements CommandLineRunner {
         PeopleFlowModule.setExceptionCallback(ExceptionCallback.INSTANCE);
         if (haiKangPeopleService == null) {
             log.warn("HaiKangPeopleService未找到实现类 使用SimpleHaiKangPeopleServiceImpl");
-            PeopleFlowModule.setMessCallback(new SimpleHaiKangPeopleServiceImpl());
-        } else {
-            PeopleFlowModule.setMessCallback(haiKangPeopleService);
+            haiKangPeopleService = new SimpleHaiKangPeopleServiceImpl();
+        }
+        PeopleFlowModule.setMessCallback(haiKangPeopleService);
+
+        List<HaiKangPeopleDeviceConfig> configList = deviceConfigs.getList();
+        if (!CollectionUtils.isEmpty(configList)) {
+            for (HaiKangPeopleDeviceConfig config : configList) {
+                try {
+                    haiKangPeopleService.login(config);
+                } catch (DeviceException e) {
+                    log.error(e.getMessage(), e);
+                }
+            }
         }
         log.info("InitCommandLineRunner end... 耗时:{}ms", System.currentTimeMillis() - start);
-    }
-
-    private static class SimpleHaiKangPeopleServiceImpl extends HaiKangPeopleService {
-
-        @Override
-        public void handle(HaiKangPeopleDeviceConfig config, int in, int out) {
-            log.info("统计数据 {}:{} 进:{} 出:{}", config.getIp(), config.getPort(), in, out);
-        }
-
-        @Override
-        public void handleSingleFrame(HaiKangPeopleDeviceConfig config, int in, int out) {
-            log.info("单帧数据 {}:{} 进:{} 出:{}", config.getIp(), config.getPort(), in, out);
-        }
     }
 }
