@@ -94,7 +94,7 @@ public class PeopleFlowModule {
      *
      * @param lUserID
      */
-    public static void setArmed(int lUserID) {
+    public static int setArmed(int lUserID) {
         //布防参数
         HCNetSDK.NET_DVR_SETUPALARM_PARAM struAlarmParam = new HCNetSDK.NET_DVR_SETUPALARM_PARAM();
         struAlarmParam.dwSize = 0;
@@ -105,9 +105,24 @@ public class PeopleFlowModule {
         if (lHandle < 0) {
             log.info("NET_DVR_SetupAlarmChan_V41 error:{}", hCNetSDK.NET_DVR_GetLastError());
             hCNetSDK.NET_DVR_Logout(lUserID);
-            hCNetSDK.NET_DVR_Cleanup();
+//            hCNetSDK.NET_DVR_Cleanup();
         } else {
             log.info("用户句柄:{} 设置布防成功", lUserID);
         }
+        return lHandle;
+    }
+
+    /**
+     * 取消布防
+     *
+     * @param armedHandle
+     * @return
+     */
+    public static boolean closeArmed(int armedHandle) {
+        return hCNetSDK.NET_DVR_CloseAlarmChan_V30(armedHandle);
+    }
+
+    public static boolean logout(int userId) {
+        return hCNetSDK.NET_DVR_Logout(userId);
     }
 }

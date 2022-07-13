@@ -1,4 +1,4 @@
-version: @project.version@
+version: @project.version@-.@timestamp@
 server:
   port: 40566
 spring:

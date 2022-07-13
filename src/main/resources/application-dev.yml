@@ -7,7 +7,7 @@ company:
     baseUrls: http://33.64.43.11:8080/api,http://33.64.69.171:8080/api
 deviceConfigs:
   list:
-    - ip: 44.45.0.34
+    - ip: 127.0.0.1
       port: 18097
       username: admin
       password: jd123456

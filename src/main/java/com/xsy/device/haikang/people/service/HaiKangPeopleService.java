@@ -1,23 +1,93 @@
-package com.xsy.device.haikang.people.sdk.callback;
+package com.xsy.device.haikang.people.service;
 
 import com.sun.jna.Pointer;
-import com.xsy.device.haikang.people.config.DeviceConfig;
+import com.xsy.device.config.DeviceConfigService;
+import com.xsy.device.config.DeviceException;
+import com.xsy.device.config.Direction;
+import com.xsy.device.config.people.PeopleDevicePosition;
 import com.xsy.device.haikang.people.config.DeviceConfigs;
-import com.xsy.device.haikang.people.config.DeviceLocation;
-import com.xsy.device.haikang.people.config.Direction;
+import com.xsy.device.haikang.people.config.HaiKangPeopleDeviceConfig;
 import com.xsy.device.haikang.people.sdk.lib.HCNetSDK;
-import com.xsy.device.haikang.people.task.PushTask;
+import com.xsy.device.haikang.people.sdk.module.PeopleFlowModule;
 import lombok.extern.slf4j.Slf4j;
 
 /**
+ * 海康客流相机对接
+ *
  * @author Q1sj
+ * @date 2022.7.12 17:03
  */
 @Slf4j
-public class PeopleFlowCallback implements HCNetSDK.FMSGCallBack_V31 {
+public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKangPeopleDeviceConfig>, HCNetSDK.FMSGCallBack_V31 {
+    /**
+     * 处理统计数据
+     * {@link #invoke(int, HCNetSDK.NET_DVR_ALARMER, Pointer, int, Pointer)}解析完数据回调此方法
+     *
+     * @param config
+     * @param in
+     * @param out
+     */
+    public abstract void handle(HaiKangPeopleDeviceConfig config, int in, int out);
 
-    public static final PeopleFlowCallback INSTANCE = new PeopleFlowCallback();
+    /**
+     * 处理单帧数据
+     * {@link #invoke(int, HCNetSDK.NET_DVR_ALARMER, Pointer, int, Pointer)}解析完数据回调此方法
+     *
+     * @param config
+     * @param in
+     * @param out
+     */
+    public abstract void handleSingleFrame(HaiKangPeopleDeviceConfig config, int in, int out);
 
-    private PeopleFlowCallback() {
+    @Override
+    public Class<HaiKangPeopleDeviceConfig> getConfigClass() {
+        return HaiKangPeopleDeviceConfig.class;
+    }
+
+    @Override
+    public void login(HaiKangPeopleDeviceConfig config) throws DeviceException {
+        // 注册
+        String ip = config.getIp();
+        Integer port = config.getPort();
+        int userId = PeopleFlowModule.register(ip, config.getUsername(), config.getPassword(), port.shortValue());
+        config.setUserId(userId);
+        if (userId == PeopleFlowModule.REGISTER_FAIL_USER_ID) {
+            throw new DeviceException(ip + ":" + port + "注册失败");
+        }
+        // 布防
+        int armedHandle = PeopleFlowModule.setArmed(userId);
+        if (armedHandle > 0) {
+            config.setArmedHandle(armedHandle);
+        } else {
+            throw new DeviceException(ip + ":" + port + "布防失败");
+        }
+        config.setOnline(true);
+        DeviceConfigs.staticList.add(config);
+    }
+
+    @Override
+    public void logout(HaiKangPeopleDeviceConfig config) throws DeviceException {
+        String ip = config.getIp();
+        Integer port = config.getPort();
+        HaiKangPeopleDeviceConfig deviceConfig = DeviceConfigs.get(ip, port);
+        if (deviceConfig == null) {
+            throw new DeviceException(ip + ":" + port + "不存在");
+        }
+        // 撤防
+        boolean closeArmed = PeopleFlowModule.closeArmed(deviceConfig.getArmedHandle());
+        if (closeArmed) {
+            log.info("{}:{} 撤防成功", ip, port);
+        } else {
+            throw new DeviceException(ip + ":" + port + "撤防失败");
+        }
+        // 登出
+        boolean logout = PeopleFlowModule.logout(deviceConfig.getUserId());
+        if (logout) {
+            log.info("{}:{} 登出成功", ip, port);
+        } else {
+            throw new DeviceException(ip + ":" + port + "登出失败");
+        }
+        DeviceConfigs.staticList.remove(deviceConfig);
     }
 
     /**
@@ -48,16 +118,16 @@ public class PeopleFlowCallback implements HCNetSDK.FMSGCallBack_V31 {
             strPDCResult.read();
             int userId = pAlarmer.lUserID;
             // 根据userId获取设备信息
-            DeviceConfig deviceConfig = DeviceConfigs.get(userId);
+            HaiKangPeopleDeviceConfig deviceConfig = DeviceConfigs.get(userId);
             String ip = null;
             Integer port = null;
             Direction direction = null;
-            DeviceLocation deviceLocation = null;
+            String deviceLocation = null;
             if (deviceConfig != null) {
                 ip = deviceConfig.getIp();
                 port = deviceConfig.getPort();
-                direction = deviceConfig.getDirection();
-                deviceLocation = deviceConfig.getDeviceLocation();
+                deviceConfig.getDirection();
+                deviceLocation = deviceConfig.getPosition();
             }
             //单帧统计结果
             if (strPDCResult.byMode == 0) {
@@ -65,6 +135,7 @@ public class PeopleFlowCallback implements HCNetSDK.FMSGCallBack_V31 {
                 log.info("单帧统计结果,userId:{} {}:{} {} {} 进:{},出:{}, byMode:{}, dwRelativeTime:{}, dwAbsTime:{}",
                         userId, ip, port, direction, deviceLocation,
                         strPDCResult.dwEnterNum, strPDCResult.dwLeaveNum, strPDCResult.byMode, strPDCResult.uStatModeParam.struStatFrame.dwRelativeTime, strPDCResult.uStatModeParam.struStatFrame.dwAbsTime);
+                this.handleSingleFrame(deviceConfig, strPDCResult.dwEnterNum, strPDCResult.dwLeaveNum);
             } else if (strPDCResult.byMode == 1) {
                 //最小时间段统计结果
                 strPDCResult.uStatModeParam.setType(HCNetSDK.NET_DVR_STATTIME.class);
@@ -90,7 +161,8 @@ public class PeopleFlowCallback implements HCNetSDK.FMSGCallBack_V31 {
                         userId, ip, port, direction, deviceLocation,
                         strPDCResult.dwEnterNum, strPDCResult.dwLeaveNum, strPDCResult.byMode,
                         strtmStart, strtmEnd);
-                PushTask.cacheData(deviceConfig, strPDCResult.dwEnterNum, strPDCResult.dwLeaveNum);
+                // 推送
+                this.handle(deviceConfig, strPDCResult.dwEnterNum, strPDCResult.dwLeaveNum);
             }
         }
         return true;
