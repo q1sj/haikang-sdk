@@ -76,6 +76,7 @@ public class PushHaiKangPeopleServiceImpl extends HaiKangPeopleService {
                 log.warn("{}数据为空", direction);
                 continue;
             }
+            vo.setIntervalType(PeopleFlowVO.getIntervalType(new Date()));
             pushContext.pushPeopleFlow(vo);
         }
     }
