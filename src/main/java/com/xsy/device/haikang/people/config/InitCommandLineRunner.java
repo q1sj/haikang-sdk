@@ -12,7 +12,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
-import java.util.List;
+import java.util.Set;
 
 /**
  * @author Q1sj
@@ -47,7 +47,7 @@ public class InitCommandLineRunner implements CommandLineRunner {
         }
         PeopleFlowModule.setMessCallback(haiKangPeopleService);
 
-        List<HaiKangPeopleDeviceConfig> configList = deviceConfigs.getList();
+        Set<HaiKangPeopleDeviceConfig> configList = deviceConfigs.getSet();
         if (!CollectionUtils.isEmpty(configList)) {
             for (HaiKangPeopleDeviceConfig config : configList) {
                 try {

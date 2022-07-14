@@ -1,0 +1,10 @@
+version: "3"
+services:
+  dahua-car:
+    build: .
+    image: push-haikang-people:1.0
+    container_name: push-haikang-people
+    restart: unless-stopped
+    network_mode: "host"
+    environment:
+      - spring.profiles.active=tonglu

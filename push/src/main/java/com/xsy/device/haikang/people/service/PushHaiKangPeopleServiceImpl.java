@@ -13,6 +13,7 @@ import com.xsy.device.push.config.RestConfig;
 import com.xsy.device.push.entity.PeopleFlowVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 /**
@@ -31,10 +32,6 @@ public class PushHaiKangPeopleServiceImpl extends HaiKangPeopleService {
     @Override
     public void handle(HaiKangPeopleDeviceConfig config, int in, int out) {
         log.info("统计数据 {}:{} 进:{} 出:{}", config.getIp(), config.getPort(), in, out);
-    }
-
-    @Override
-    public void handleSingleFrame(HaiKangPeopleDeviceConfig config, int in, int out) {
         String position = config.getPosition();
         PeopleDevicePosition peopleDevicePosition;
         try {
@@ -43,29 +40,35 @@ public class PushHaiKangPeopleServiceImpl extends HaiKangPeopleService {
             e.printStackTrace();
             return;
         }
-        PeopleFlowVO peopleFlowVO = cache.computeIfAbsent(config.getDirection(), key -> PeopleFlowVO.init(RestConfig.getRestId(), key));
+        PeopleFlowVO cachePeopleFlowVO = cache.computeIfAbsent(config.getDirection(), key -> PeopleFlowVO.init(RestConfig.getRestId(), key));
         switch (peopleDevicePosition) {
             case entrance:
-                peopleFlowVO.setBuildIngIn(sum(peopleFlowVO.getBuildIngIn(), in));
-                peopleFlowVO.setBuildIngOut(sum(peopleFlowVO.getBuildIngOut(), out));
+                cachePeopleFlowVO.setBuildIngIn(sum(cachePeopleFlowVO.getBuildIngIn(), in));
+                cachePeopleFlowVO.setBuildIngOut(sum(cachePeopleFlowVO.getBuildIngOut(), out));
                 break;
             case maleToilet:
-                peopleFlowVO.setMaleToiletIn(sum(peopleFlowVO.getMaleToiletIn(), in));
-                peopleFlowVO.setMaleToiletOut(sum(peopleFlowVO.getMaleToiletOut(), out));
+                cachePeopleFlowVO.setMaleToiletIn(sum(cachePeopleFlowVO.getMaleToiletIn(), in));
+                cachePeopleFlowVO.setMaleToiletOut(sum(cachePeopleFlowVO.getMaleToiletOut(), out));
                 break;
             case femaleToilet:
-                peopleFlowVO.setFemaleToiletIn(sum(peopleFlowVO.getFemaleToiletIn(), in));
-                peopleFlowVO.setFemaleToiletOut(sum(peopleFlowVO.getFemaleToiletOut(), out));
+                cachePeopleFlowVO.setFemaleToiletIn(sum(cachePeopleFlowVO.getFemaleToiletIn(), in));
+                cachePeopleFlowVO.setFemaleToiletOut(sum(cachePeopleFlowVO.getFemaleToiletOut(), out));
                 break;
             case motherRoom:
-                peopleFlowVO.setMotherInfantRoomIn(sum(peopleFlowVO.getMotherInfantRoomIn(), in));
-                peopleFlowVO.setMotherInfantRoomOut(sum(peopleFlowVO.getMotherInfantRoomOut(), out));
+                cachePeopleFlowVO.setMotherInfantRoomIn(sum(cachePeopleFlowVO.getMotherInfantRoomIn(), in));
+                cachePeopleFlowVO.setMotherInfantRoomOut(sum(cachePeopleFlowVO.getMotherInfantRoomOut(), out));
                 break;
             default:
                 break;
         }
     }
 
+    @Override
+    public void handleSingleFrame(HaiKangPeopleDeviceConfig config, int in, int out) {
+        // 桐庐没收到过单帧数据 使用统计数据
+        log.info("单帧 {}:{} 进:{} 出:{}", config.getIp(), config.getPort(), in, out);
+    }
+    @Scheduled(cron = "${push.cron:0 */5 * * * ?}")
     public void push() {
         for (Direction direction : Direction.values()) {
             PeopleFlowVO vo = cache.remove(direction);

@@ -5,9 +5,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
-import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArraySet;
 
 /**
  * @author Q1sj
@@ -16,19 +16,21 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Component
 @ConfigurationProperties(prefix = "device-configs", ignoreInvalidFields = true)
 public class DeviceConfigs {
-    private List<HaiKangPeopleDeviceConfig> list;
-    public static List<HaiKangPeopleDeviceConfig> staticList;
+    private Set<HaiKangPeopleDeviceConfig> set;
+    public static Set<HaiKangPeopleDeviceConfig> staticSet;
 
     @PostConstruct
     public void init() {
-        if (list == null) {
-            list = new CopyOnWriteArrayList<>();
+        if (set == null) {
+            set = new CopyOnWriteArraySet<>();
+        } else {
+            set = new CopyOnWriteArraySet<>(set);
         }
-        staticList = list;
+        staticSet = set;
     }
 
     public static HaiKangPeopleDeviceConfig get(int userId) {
-        for (HaiKangPeopleDeviceConfig deviceConfig : staticList) {
+        for (HaiKangPeopleDeviceConfig deviceConfig : staticSet) {
             if (Objects.equals(deviceConfig.getUserId(), userId)) {
                 return deviceConfig;
             }
@@ -37,7 +39,7 @@ public class DeviceConfigs {
     }
 
     public static HaiKangPeopleDeviceConfig get(String ip, Integer port) {
-        for (HaiKangPeopleDeviceConfig config : staticList) {
+        for (HaiKangPeopleDeviceConfig config : staticSet) {
             if (config.getIp().equals(ip) && config.getPort().equals(port)) {
                 return config;
             }

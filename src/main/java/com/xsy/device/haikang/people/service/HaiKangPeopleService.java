@@ -4,7 +4,6 @@ import com.sun.jna.Pointer;
 import com.xsy.device.config.DeviceConfigService;
 import com.xsy.device.config.DeviceException;
 import com.xsy.device.config.Direction;
-import com.xsy.device.config.people.PeopleDevicePosition;
 import com.xsy.device.haikang.people.config.DeviceConfigs;
 import com.xsy.device.haikang.people.config.HaiKangPeopleDeviceConfig;
 import com.xsy.device.haikang.people.sdk.lib.HCNetSDK;
@@ -62,7 +61,7 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
             throw new DeviceException(ip + ":" + port + "布防失败");
         }
         config.setOnline(true);
-        DeviceConfigs.staticList.add(config);
+        DeviceConfigs.staticSet.add(config);
     }
 
     @Override
@@ -87,7 +86,7 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
         } else {
             throw new DeviceException(ip + ":" + port + "登出失败");
         }
-        DeviceConfigs.staticList.remove(deviceConfig);
+        DeviceConfigs.staticSet.remove(deviceConfig);
     }
 
     /**

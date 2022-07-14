@@ -8,7 +8,7 @@ push:
   key: sUnEg4P0pnaQeAVXOxr9KjW4p2w41Zfu
   restPlatformApi: http://33.64.42.101:8080/api
 device-configs:
-  list:
+  set:
     - ip: 33.64.42.95
       port: 8000
       username: admin
@@ -39,7 +39,6 @@ device-configs:
       password: tl123456
       direction: UP
       position: femaleToilet
-#下行
     - ip: 33.64.42.156
       port: 8000
       username: admin

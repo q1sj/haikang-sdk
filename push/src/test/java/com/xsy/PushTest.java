@@ -2,8 +2,6 @@ package com.xsy;
 
 import com.xsy.device.config.DeviceConfigContext;
 import com.xsy.device.config.DeviceConfigService;
-import com.xsy.device.config.Direction;
-import com.xsy.device.config.people.PeopleDevicePosition;
 import com.xsy.device.haikang.people.config.DeviceConfigs;
 import com.xsy.device.haikang.people.config.HaiKangPeopleDeviceConfig;
 import com.xsy.device.haikang.people.service.HaiKangPeopleService;
@@ -16,6 +14,8 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
+
+import java.util.Set;
 
 /**
  * @author Q1sj
@@ -49,14 +49,15 @@ public class PushTest {
     public void conifg(){
         String restId = SignatureConfig.getRestId();
         String restPlatformApi = RestConfig.getRestPlatformApi();
+        Set<HaiKangPeopleDeviceConfig> staticSet = DeviceConfigs.staticSet;
     }
 
     @Test
     public void push() {
         init();
-        HaiKangPeopleDeviceConfig config = deviceConfigs.getList().get(0);
-        this.service.handleSingleFrame(config, 10, 10);
-        this.service.push();
+//        HaiKangPeopleDeviceConfig config = deviceConfigs.getSet()
+//        this.service.handleSingleFrame(config, 10, 10);
+//        this.service.push();
     }
 
     @Test
