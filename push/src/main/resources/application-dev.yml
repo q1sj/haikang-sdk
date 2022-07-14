@@ -9,3 +9,10 @@ device-configs:
 #      password: admin
 #      direction: UP
 #      position: entrance
+push:
+  restId: 33010100G25
+  api: http://33.64.42.101:18081/api
+  appId: 33010100G25_prod
+  key: sUnEg4P0pnaQeAVXOxr9KjW4p2w41Zfu
+  restPlatformApi: http://33.64.42.101:8080/api
+  roadPlatformApi:

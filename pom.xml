@@ -6,11 +6,8 @@
 
     <groupId>com.xsy</groupId>
     <artifactId>haikang-people</artifactId>
-    <packaging>pom</packaging>
+    <packaging>jar</packaging>
     <version>2.0</version>
-    <modules>
-        <module>push</module>
-    </modules>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -71,7 +68,18 @@
             <version>1.0</version>
             <systemPath>${basedir}/libs/examples.jar</systemPath>
         </dependency>
-
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <includeSystemScope>true</includeSystemScope>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>

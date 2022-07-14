@@ -1,6 +1,9 @@
 package com.xsy.device.push.config;
 
 import com.xsy.device.push.sign.SignatureConfig;
+import org.springframework.beans.factory.annotation.Value;
+
+import javax.annotation.PostConstruct;
 
 /**
  * @author Q1sj
@@ -34,5 +37,21 @@ public class RestConfig {
 
     public static void setRoadPlatformApi(String roadPlatformApi) {
         RestConfig.roadPlatformApi = roadPlatformApi;
+    }
+
+    @PostConstruct
+    public void init(@Value("${push.restId}") String restId,
+                     @Value("${push.api}") String api,
+                     @Value("${push.appId}") String appId,
+                     @Value("${push.key}") String key,
+                     @Value("${push.restPlatformApi}") String restPlatformApi,
+                     @Value("${push.roadPlatformApi:}") String roadPlatformApi) {
+        SignatureConfig.setVersion("1.0.0");
+        SignatureConfig.setRestId(restId);
+        SignatureConfig.setApi(api);
+        SignatureConfig.setAppId(appId);
+        SignatureConfig.setKey(key);
+        RestConfig.setRestPlatformApi(restPlatformApi);
+        RestConfig.setRoadPlatformApi(roadPlatformApi);
     }
 }
