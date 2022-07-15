@@ -1,5 +1,6 @@
 package com.xsy.device.haikang.service;
 
+import com.xsy.device.haikang.config.HaiKangCarDeviceConfig;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import lombok.extern.slf4j.Slf4j;
 
@@ -10,8 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class SimpleHaiKangCarServiceImpl extends HaiKangCarService {
     @Override
-    public void handle(HaiKangCarService.CarInfo carInfo) {
-        log.info("卡口数据:{}", carInfo);
+    public void handle(HaiKangCarDeviceConfig haiKangCarDeviceConfig, CarInfo carInfo) {
+        log.info("{}:{} 卡口数据:{}", haiKangCarDeviceConfig.getIp(), haiKangCarDeviceConfig.getPort(), carInfo);
     }
 
     @Override

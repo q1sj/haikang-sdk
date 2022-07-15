@@ -14,10 +14,7 @@ import com.xsy.device.haikang.sdk.lib.Module;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -30,7 +27,7 @@ import java.util.Map;
 @Slf4j
 public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCarDeviceConfig>, HCNetSDK.FMSGCallBack_V31 {
 
-    public abstract void handle(CarInfo carInfo);
+    public abstract void handle(HaiKangCarDeviceConfig haiKangCarDeviceConfig, CarInfo carInfo);
 
     public abstract void savePic(HCNetSDK.NET_ITS_PLATE_RESULT msg);
 
@@ -181,7 +178,8 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         } catch (ParseException e) {
             log.error(e.getMessage(), e);
         }
-        this.handle(carInfo);
+        HaiKangCarDeviceConfig haiKangCarDeviceConfig = CarDeviceConfigs.get(pAlarmer.lUserID);
+        this.handle(haiKangCarDeviceConfig, carInfo);
         return true;
     }
 
