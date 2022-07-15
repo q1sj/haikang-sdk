@@ -1,4 +1,4 @@
-package com.xsy.device.haikang.people.sdk.lib;
+package com.xsy.device.haikang.sdk.lib;
 
 import com.sun.jna.*;
 import com.sun.jna.examples.win32.W32API;

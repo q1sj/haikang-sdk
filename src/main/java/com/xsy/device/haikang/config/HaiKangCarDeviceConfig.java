@@ -1,18 +1,18 @@
-package com.xsy.device.haikang.people.config;
+package com.xsy.device.haikang.config;
 
-import com.xsy.device.config.people.PeopleDeviceConfig;
+import com.xsy.device.config.car.CarDeviceConfig;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 /**
  * @author Q1sj
- * @date 2022.7.12 16:54
+ * @date 2022.7.15 8:45
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
 @ToString(callSuper = true)
-public class HaiKangPeopleDeviceConfig extends PeopleDeviceConfig {
+public class HaiKangCarDeviceConfig extends CarDeviceConfig {
     /**
      * 登录句柄
      */
@@ -23,7 +23,4 @@ public class HaiKangPeopleDeviceConfig extends PeopleDeviceConfig {
      */
     @EqualsAndHashCode.Exclude
     private Integer armedHandle;
-
-    @EqualsAndHashCode.Exclude
-    private Boolean online;
 }

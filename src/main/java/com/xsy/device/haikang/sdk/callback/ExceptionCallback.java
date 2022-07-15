@@ -1,8 +1,9 @@
-package com.xsy.device.haikang.people.sdk.callback;
+package com.xsy.device.haikang.sdk.callback;
 
 import com.sun.jna.Pointer;
-import com.xsy.device.haikang.people.config.DeviceConfigs;
-import com.xsy.device.haikang.people.config.HaiKangPeopleDeviceConfig;
+import com.xsy.device.config.BaseDeviceDockingConfig;
+import com.xsy.device.haikang.sdk.lib.HCNetSDK;
+import com.xsy.device.haikang.service.HaiKangServiceContext;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;
@@ -11,8 +12,6 @@ import lombok.extern.slf4j.Slf4j;
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.xsy.device.haikang.people.sdk.lib.HCNetSDK.FExceptionCallBack;
-
 /**
  * 异常回调
  *
@@ -20,7 +19,7 @@ import static com.xsy.device.haikang.people.sdk.lib.HCNetSDK.FExceptionCallBack;
  */
 @Slf4j
 @Data
-public class ExceptionCallback implements FExceptionCallBack {
+public class ExceptionCallback implements HCNetSDK.FExceptionCallBack {
 
     public static final ExceptionCallback INSTANCE = new ExceptionCallback();
 
@@ -44,18 +43,16 @@ public class ExceptionCallback implements FExceptionCallBack {
             return;
         }
         log.error("异常回调 {} lUserID : {} lHandle : {} pUser : {}", exceptionEnum.msg, lUserID, lHandle, pUser);
-        HaiKangPeopleDeviceConfig deviceConfig;
+        BaseDeviceDockingConfig deviceConfig = HaiKangServiceContext.getDeviceConfig(lUserID);
         switch (exceptionEnum) {
             case EXCEPTION_EXCHANGE:
             case EXCEPTION_ALARMRECONNECT:
-                deviceConfig = DeviceConfigs.get(lUserID);
                 if (deviceConfig != null) {
                     deviceConfig.setOnline(false);
                 }
                 break;
             case PREVIEW_RECONNECTSUCCESS:
             case RESUME_EXCHANGE:
-                deviceConfig = DeviceConfigs.get(lUserID);
                 if (deviceConfig != null) {
                     deviceConfig.setOnline(true);
                 }

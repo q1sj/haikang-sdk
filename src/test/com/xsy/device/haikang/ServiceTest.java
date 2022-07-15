@@ -1,11 +1,11 @@
-package com.xsy.device.haikang.people;
+package com.xsy.device.haikang;
 
 import com.xsy.device.config.DeviceConfigService;
 import com.xsy.device.config.DeviceTypeEnum;
 import com.xsy.device.config.Direction;
 import com.xsy.device.config.people.PeopleDevicePosition;
-import com.xsy.device.haikang.people.config.HaiKangPeopleDeviceConfig;
-import com.xsy.device.haikang.people.service.SimpleHaiKangPeopleServiceImpl;
+import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
+import com.xsy.device.haikang.service.SimpleHaiKangPeopleServiceImpl;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;

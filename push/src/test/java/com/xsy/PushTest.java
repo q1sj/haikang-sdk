@@ -2,10 +2,10 @@ package com.xsy;
 
 import com.xsy.device.config.DeviceConfigContext;
 import com.xsy.device.config.DeviceConfigService;
-import com.xsy.device.haikang.people.config.DeviceConfigs;
-import com.xsy.device.haikang.people.config.HaiKangPeopleDeviceConfig;
-import com.xsy.device.haikang.people.service.HaiKangPeopleService;
-import com.xsy.device.haikang.people.service.PushHaiKangPeopleServiceImpl;
+import com.xsy.device.haikang.config.PeopleDeviceConfigs;
+import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
+import com.xsy.device.haikang.service.HaiKangPeopleService;
+import com.xsy.device.haikang.service.impl.PushHaiKangPeopleServiceImpl;
 import com.xsy.device.push.config.RestConfig;
 import com.xsy.device.push.sign.SignatureConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +26,7 @@ import java.util.Set;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class PushTest {
     @Autowired
-    private DeviceConfigs deviceConfigs;
+    private PeopleDeviceConfigs peopleDeviceConfigs;
     @Autowired
     private DeviceConfigService<HaiKangPeopleDeviceConfig> deviceConfigService;
     @Autowired
@@ -49,7 +49,7 @@ public class PushTest {
     public void conifg(){
         String restId = SignatureConfig.getRestId();
         String restPlatformApi = RestConfig.getRestPlatformApi();
-        Set<HaiKangPeopleDeviceConfig> staticSet = DeviceConfigs.staticSet;
+        Set<HaiKangPeopleDeviceConfig> staticSet = PeopleDeviceConfigs.staticSet;
     }
 
     @Test

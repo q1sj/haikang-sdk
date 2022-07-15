@@ -1,6 +1,6 @@
-package com.xsy.device.haikang.people.service;
+package com.xsy.device.haikang.service;
 
-import com.xsy.device.haikang.people.config.HaiKangPeopleDeviceConfig;
+import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
 import lombok.extern.slf4j.Slf4j;
 
 /**

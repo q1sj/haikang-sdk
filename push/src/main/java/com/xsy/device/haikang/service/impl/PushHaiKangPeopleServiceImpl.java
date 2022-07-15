@@ -1,4 +1,4 @@
-package com.xsy.device.haikang.people.service;
+package com.xsy.device.haikang.service.impl;
 
 import java.util.Date;
 import java.util.Map;
@@ -6,7 +6,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import com.xsy.device.config.Direction;
 import com.xsy.device.config.people.PeopleDevicePosition;
-import com.xsy.device.haikang.people.config.HaiKangPeopleDeviceConfig;
+import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
+import com.xsy.device.haikang.service.HaiKangPeopleService;
 import com.xsy.device.push.PushContext;
 
 import com.xsy.device.push.config.RestConfig;

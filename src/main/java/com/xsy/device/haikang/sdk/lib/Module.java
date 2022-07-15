@@ -1,10 +1,10 @@
-package com.xsy.device.haikang.people.sdk.module;
+package com.xsy.device.haikang.sdk.lib;
 
-import com.xsy.device.haikang.people.sdk.lib.HCNetSDK;
+import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class PeopleFlowModule {
+public class Module {
 
     public static final int REGISTER_FAIL_USER_ID = -1;
 

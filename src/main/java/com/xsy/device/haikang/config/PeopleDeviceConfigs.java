@@ -1,4 +1,4 @@
-package com.xsy.device.haikang.people.config;
+package com.xsy.device.haikang.config;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -15,7 +15,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
 @Data
 @Component
 @ConfigurationProperties(prefix = "device-configs", ignoreInvalidFields = true)
-public class DeviceConfigs {
+public class PeopleDeviceConfigs {
     private Set<HaiKangPeopleDeviceConfig> set;
     public static Set<HaiKangPeopleDeviceConfig> staticSet;
 
