@@ -14,6 +14,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
+ * 海康对接service统一调用工具
+ *
  * @author Q1sj
  * @date 2022.7.15 9:54
  */
@@ -42,6 +44,11 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
         return CarDeviceConfigs.get(userId);
     }
 
+    /**
+     * 根据config的子类调用对应的service login方法
+     *
+     * @param config
+     */
     public void login(BaseDeviceDockingConfig config) {
         if (config instanceof HaiKangPeopleDeviceConfig) {
             haiKangPeopleService.login((HaiKangPeopleDeviceConfig) config);
@@ -63,6 +70,16 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
     }
 
 
+    /**
+     * 根据userId找到设备类型,再调用对应的invoke方法
+     *
+     * @param lCommand
+     * @param pAlarmer
+     * @param pAlarmInfo
+     * @param dwBufLen
+     * @param pUser
+     * @return
+     */
     @Override
     public boolean invoke(int lCommand, HCNetSDK.NET_DVR_ALARMER pAlarmer, Pointer pAlarmInfo, int dwBufLen, Pointer pUser) {
         int userId = pAlarmer.lUserID;

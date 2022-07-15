@@ -21,15 +21,28 @@ import java.util.Date;
 import java.util.Map;
 
 /**
+ * 海康卡口对接
+ *
  * @author Q1sj
  * @date 2022.7.15 8:46
  */
 @Slf4j
 public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCarDeviceConfig>, HCNetSDK.FMSGCallBack_V31 {
-
+    /**
+     * sdk回调{@link #invoke(int, HCNetSDK.NET_DVR_ALARMER, Pointer, int, Pointer)}封装成carInfo对象传入本方法,根据自身业务执行具体逻辑
+     *
+     * @param haiKangCarDeviceConfig
+     * @param carInfo
+     */
     public abstract void handle(HaiKangCarDeviceConfig haiKangCarDeviceConfig, CarInfo carInfo);
 
-    public abstract void savePic(HCNetSDK.NET_ITS_PLATE_RESULT msg);
+    /**
+     * 保存图片 TODO 该方法签名待完善
+     *
+     * @param msg
+     * @return
+     */
+    public abstract String savePic(HCNetSDK.NET_ITS_PLATE_RESULT msg);
 
     @Override
     public Class<HaiKangCarDeviceConfig> getConfigClass() {
@@ -170,7 +183,8 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         carInfo.setCarColor(colorMap.get((int) msg.struVehicleInfo.byColor) == null ? "" : colorMap.get((int) msg.struVehicleInfo.byColor));
         // 图片
         if (msg.dwPicNum > 0 && msg.struPicInfo[0].dwDataLen > 0) {
-            this.savePic(msg);
+            String pic = this.savePic(msg);
+            carInfo.setPic(pic);
         }
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         try {
@@ -210,5 +224,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
          * 记录时间
          */
         private Date recordTime;
+
+        private String pic;
     }
 }
