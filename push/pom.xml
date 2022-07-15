@@ -16,7 +16,7 @@
     <dependencies>
         <dependency>
             <groupId>com.xsy</groupId>
-            <artifactId>haikang-people</artifactId>
+            <artifactId>haikang-sdk</artifactId>
             <version>2.0-releases</version>
 
         </dependency>

@@ -1,7 +1,6 @@
 package com.xsy.device.haikang.config;
 
 import com.xsy.device.config.BaseDeviceDockingConfig;
-import com.xsy.device.config.DeviceException;
 import com.xsy.device.haikang.sdk.callback.ExceptionCallback;
 import com.xsy.device.haikang.sdk.lib.Module;
 import com.xsy.device.haikang.service.*;
@@ -10,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-import org.springframework.util.CollectionUtils;
 
 import java.util.Set;
 
@@ -24,11 +22,6 @@ public class InitCommandLineRunner implements CommandLineRunner {
     private final HaiKangServiceContext haiKangServiceContext;
     @Value("${spring.profiles.active}")
     private String env;
-
-    @Autowired
-    private PeopleDeviceConfigs peopleDeviceConfigs;
-    @Autowired
-    private CarDeviceConfigs carDeviceConfigs;
 
     public InitCommandLineRunner(@Autowired(required = false) HaiKangPeopleService haiKangPeopleService,
                                  @Autowired(required = false) HaiKangCarService haiKangCarService) {

@@ -2,13 +2,15 @@ logging:
   level:
     com.xsy: debug
 device-configs:
-  set:
-    - ip: 127.0.0.1
-      port: 1234
-      username: admin
-      password: admin
-      direction: UP
-      position: entrance
+  people:
+    set:
+      - ip: 127.0.0.1
+        port: 1234
+        username: admin
+        password: admin
+        direction: UP
+        position: entrance
+
 push:
   restId: 33010100G25
   api: http://33.64.42.101:18081/api

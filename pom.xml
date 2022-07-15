@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.xsy</groupId>
-    <artifactId>haikang-people</artifactId>
+    <artifactId>haikang-sdk</artifactId>
     <version>2.0-releases</version>
 
     <!--<parent>
