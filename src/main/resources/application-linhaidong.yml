@@ -1,0 +1,30 @@
+logging:
+  level:
+    com.xsy: debug
+device-configs:
+  car:
+    set:
+      - ip: 10.10.3.102
+        port: 8000
+        direction: UP
+        position: in
+        username: admin
+        password: tz1234567
+      - ip: 10.10.3.103
+        port: 8000
+        direction: UP
+        position: out
+        username: admin
+        password: tz1234567
+      - ip: 10.10.3.104
+        port: 8000
+        direction: DOWN
+        position: in
+        username: admin
+        password: tz1234567
+      - ip: 10.10.3.105
+        port: 8000
+        direction: DOWN
+        position: out
+        username: admin
+        password: tz1234567

@@ -1,0 +1,12 @@
+version: "3"
+services:
+  haikang-sdk:
+    build: .
+    image: haikang-sdk:1.0
+    container_name: haikang-sdk
+    restart: unless-stopped
+    network_mode: "host"
+    environment:
+      - spring.profiles.active=dev
+    volumes:
+      - /root:/root
