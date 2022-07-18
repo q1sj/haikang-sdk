@@ -15,6 +15,7 @@ import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -37,12 +38,13 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
     public abstract void handle(HaiKangCarDeviceConfig haiKangCarDeviceConfig, CarInfo carInfo);
 
     /**
-     * 保存图片 TODO 该方法签名待完善
+     * 保存图片
+     * 本地存储代码参考{@link SimpleHaiKangCarServiceImpl#savePic(byte[])}
      *
-     * @param msg
-     * @return
+     * @param picBytes
+     * @return 图片存储信息 可以是path,url,fileId,只要是能够找到对应图片即可
      */
-    public abstract String savePic(HCNetSDK.NET_ITS_PLATE_RESULT msg);
+    public abstract String savePic(byte[] picBytes);
 
     @Override
     public Class<HaiKangCarDeviceConfig> getConfigClass() {
@@ -183,7 +185,13 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         carInfo.setCarColor(colorMap.get((int) msg.struVehicleInfo.byColor) == null ? "" : colorMap.get((int) msg.struVehicleInfo.byColor));
         // 图片
         if (msg.dwPicNum > 0 && msg.struPicInfo[0].dwDataLen > 0) {
-            String pic = this.savePic(msg);
+            long offset = 0;
+            ByteBuffer buffers = msg.struPicInfo[0].pBuffer.getByteBuffer(offset, msg.struPicInfo[0].dwDataLen);
+            byte[] picBytes = new byte[msg.struPicInfo[0].dwDataLen];
+            buffers.rewind();
+            buffers.get(picBytes);
+
+            String pic = this.savePic(picBytes);
             carInfo.setPic(pic);
         }
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -224,7 +232,10 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
          * 记录时间
          */
         private Date recordTime;
-
+        /**
+         * 图片信息
+         * {@link HaiKangCarService#savePic(HCNetSDK.NET_ITS_PLATE_RESULT)}方法的返回值
+         */
         private String pic;
     }
 }
