@@ -32,16 +32,15 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
     /**
      * sdk回调{@link #invoke(int, HCNetSDK.NET_DVR_ALARMER, Pointer, int, Pointer)}封装成carInfo对象传入本方法,根据自身业务执行具体逻辑
      *
-     * @param haiKangCarDeviceConfig
-     * @param carInfo
+     * @param haiKangCarDeviceConfig 卡口设备配置信息
+     * @param carInfo                卡口抓拍车辆信息
      */
     public abstract void handle(HaiKangCarDeviceConfig haiKangCarDeviceConfig, CarInfo carInfo);
 
     /**
      * 保存图片
-     * 本地存储代码参考{@link SimpleHaiKangCarServiceImpl#savePic(byte[])}
      *
-     * @param picBytes
+     * @param picBytes 图片字节流 本地存储代码参考{@link SimpleHaiKangCarServiceImpl#savePic(byte[])}
      * @return 图片存储信息 可以是path,url,fileId,只要是能够找到对应图片即可
      */
     public abstract String savePic(byte[] picBytes);
@@ -234,7 +233,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         private Date recordTime;
         /**
          * 图片信息
-         * {@link HaiKangCarService#savePic(HCNetSDK.NET_ITS_PLATE_RESULT)}方法的返回值
+         * {@link HaiKangCarService#savePic(byte[])}方法的返回值
          */
         private String pic;
     }
