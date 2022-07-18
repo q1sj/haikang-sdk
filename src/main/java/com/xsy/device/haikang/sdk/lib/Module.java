@@ -1,6 +1,5 @@
 package com.xsy.device.haikang.sdk.lib;
 
-import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j

@@ -1,2 +1,0 @@
-mvn install:install-file -Dfile=jna.jar -DgroupId=jna -DartifactId=jna -Dversion=1.0 -Dpackaging=jar
-mvn install:install-file -Dfile=examples.jar -DgroupId=examples -DartifactId=examples -Dversion=1.0 -Dpackaging=jar

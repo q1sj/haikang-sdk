@@ -15,11 +15,9 @@ pom中配置maven私服
     </repository>
 </repositories>
 ```
-无法配置私服的,需要将项目libs目录下 device-config-2.0-releases.jar examples.jar jna.jar安装到本地maven仓库
+无法配置私服的,需要将项目libs目录下 device-config-2.0-releases.jar安装到本地maven仓库
 ```shell script
 mvn install:install-file -Dfile=device-config-2.0-releases -DgroupId=com.xsy -DartifactId=device-config -Dversion=2.0-releases -Dpackaging=jar
-mvn install:install-file -Dfile=jna.jar -DgroupId=jna -DartifactId=jna -Dversion=1.0 -Dpackaging=jar
-mvn install:install-file -Dfile=examples.jar -DgroupId=examples -DartifactId=examples -Dversion=1.0 -Dpackaging=jar
 ```
 或修改pom文件 指定目录(不推荐)
 ```xml
@@ -28,20 +26,6 @@ mvn install:install-file -Dfile=examples.jar -DgroupId=examples -DartifactId=exa
 <version>2.0-releases</version>
 <scope>system</scope>
 <systemPath>/root/ideaProject/haikang-sdk/libs/device-config-2.0-releases.jar</systemPath>
-```
-```xml
-<groupId>examples</groupId>
-<artifactId>examples</artifactId>
-<version>1.0</version>
-<scope>system</scope>
-<systemPath>/root/ideaProject/haikang-sdk/libs/examples.jar</systemPath>
-```
-```xml
-<groupId>jna</groupId>
-<artifactId>jna</artifactId>
-<version>1.0</version>
-<scope>system</scope>
-<systemPath>/root/ideaProject/haikang-sdk/libs/jna.jar</systemPath>
 ```
 ### linux测试,生产环境:  
 将项目linux64目录下sdk拷贝到/usr/lib64目录

@@ -17,7 +17,7 @@ import java.util.Date;
 public class SimpleHaiKangCarServiceImpl extends HaiKangCarService {
     @Override
     public void handle(HaiKangCarDeviceConfig config, CarInfo carInfo) {
-        log.info("{}:{} 卡口数据:{}", config.getIp(), config.getPort(), carInfo);
+        log.info("{}:{} {} {} 卡口数据:{}", config.getIp(), config.getPort(), config.getDirection(), config.getPosition(), carInfo);
     }
 
     @Override
@@ -29,12 +29,9 @@ public class SimpleHaiKangCarServiceImpl extends HaiKangCarService {
         new File(dayPath).mkdirs();
         String imagePath = "/" + now.getTime() + carInfo.getCarNo() + ".jpg";
         log.info("savePic {}{} bytes len:{}", dayPath, imagePath, picBytes.length);
-        FileOutputStream fout = null;
-        try {
-            fout = new FileOutputStream(dayPath + imagePath);
+        try (FileOutputStream fout = new FileOutputStream(dayPath + imagePath)) {
             // 将字节写入文件
             fout.write(picBytes);
-            fout.close();
             return dayPath + imagePath;
         } catch (IOException e) {
             log.error(e.getMessage(), e);

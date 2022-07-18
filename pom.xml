@@ -8,12 +8,12 @@
     <artifactId>haikang-sdk</artifactId>
     <version>2.0-releases</version>
 
-    <!--<parent>
+    <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>2.1.6.RELEASE</version>
-        <relativePath/> &lt;!&ndash; lookup parent from repository &ndash;&gt;
-    </parent>-->
+        <relativePath/>
+    </parent>
     <properties>
         <java.version>8</java.version>
         <!--maven.build.timestamp保存了maven编译时间戳-->
@@ -31,18 +31,15 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>2.3.3.RELEASE</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
-            <version>2.3.3.RELEASE</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
-            <version>2.3.3.RELEASE</version>
             <optional>true</optional>
         </dependency>
         <dependency>
@@ -52,14 +49,14 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>jna</groupId>
+            <groupId>com.sun.jna</groupId>
             <artifactId>jna</artifactId>
-            <version>1.0</version>
+            <version>3.0.9</version>
         </dependency>
         <dependency>
-            <groupId>examples</groupId>
-            <artifactId>examples</artifactId>
-            <version>1.0</version>
+            <groupId>net.java.dev.jna</groupId>
+            <artifactId>jna</artifactId>
+            <version>3.2.1</version>
         </dependency>
     </dependencies>
 
@@ -88,7 +85,30 @@
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <includeSystemScope>true</includeSystemScope>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
-
+    <distributionManagement>
+        <repository>
+            <!-- 需要和 maven中的 id一致-->
+            <id>xsy-web-base-releases</id>
+            <name>xsy-web-base-releases</name>
+            <url>http://192.168.2.24:18001/repository/maven-releases/</url>
+        </repository>
+    </distributionManagement>
+    <repositories>
+        <repository>
+            <id>nexus</id>
+            <url>http://192.168.2.24:18001/repository/maven-public/</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+        </repository>
+    </repositories>
 </project>

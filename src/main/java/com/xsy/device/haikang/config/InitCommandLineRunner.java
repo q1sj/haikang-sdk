@@ -25,10 +25,7 @@ public class InitCommandLineRunner implements CommandLineRunner {
 
     public InitCommandLineRunner(@Autowired(required = false) HaiKangPeopleService haiKangPeopleService,
                                  @Autowired(required = false) HaiKangCarService haiKangCarService) {
-        this.haiKangServiceContext = new HaiKangServiceContext(
-                haiKangPeopleService != null ? haiKangPeopleService : new SimpleHaiKangPeopleServiceImpl(),
-                haiKangCarService != null ? haiKangCarService : new SimpleHaiKangCarServiceImpl()
-        );
+        this.haiKangServiceContext = new HaiKangServiceContext(haiKangPeopleService, haiKangCarService);
     }
 
     @Override

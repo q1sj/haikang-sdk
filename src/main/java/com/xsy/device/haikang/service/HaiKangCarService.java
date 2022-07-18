@@ -32,8 +32,8 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
     /**
      * sdk回调{@link #invoke(int, HCNetSDK.NET_DVR_ALARMER, Pointer, int, Pointer)}封装成carInfo对象传入本方法,根据自身业务执行具体逻辑
      *
-     * @param config 卡口设备配置信息
-     * @param carInfo                卡口抓拍车辆信息
+     * @param config  卡口设备配置信息
+     * @param carInfo 卡口抓拍车辆信息
      */
     public abstract void handle(HaiKangCarDeviceConfig config, CarInfo carInfo);
 
@@ -57,6 +57,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         if (DeviceTypeEnum.car != config.getType()) {
             throw new DeviceException("设备类型不匹配");
         }
+        log.debug("login:{}", config);
         // 注册
         String ip = config.getIp();
         Integer port = config.getPort();
