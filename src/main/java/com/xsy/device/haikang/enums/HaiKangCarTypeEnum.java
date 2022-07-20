@@ -64,4 +64,9 @@ public enum HaiKangCarTypeEnum {
         return MAP.get(code);
     }
 
+
+    @Override
+    public String toString() {
+        return name() + "(" + code + "," + desc + ")";
+    }
 }

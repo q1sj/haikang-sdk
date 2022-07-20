@@ -41,4 +41,9 @@ public enum HaiKangCarColorEnum {
         }
         return null;
     }
+
+    @Override
+    public String toString() {
+        return name() + "(" + code + "," + desc + ")";
+    }
 }
