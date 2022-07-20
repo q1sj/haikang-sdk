@@ -59,3 +59,8 @@ spring boot启动类增加注解
 
 如果设备信息固定,可以将设备配置写在application.yml(对应配置类com.xsy.device.haikang.config.PeopleDeviceConfigs),项目启动时自动登录配置文件中设备(com.xsy.device.haikang.config.InitCommandLineRunner)      
 如果需要在项目启动后动态登台登录登出设备,调用DeviceConfigService接口对应实现类的login,logout  
+### 统一入口
+从spring容器中获取DeviceConfigContext对象,调用getService方法传入配置类class(即DeviceConfigService接口getConfigClass方法的返回值)获取service对象,调用login,logout方法
+
+## 类图
+![](./DeviceConfigService.png)
