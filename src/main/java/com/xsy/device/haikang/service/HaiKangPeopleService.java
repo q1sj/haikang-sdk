@@ -110,6 +110,17 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
             log.warn("lCommand:{} 不是客流量数据", lCommand);
             return false;
         }
+        // 根据userId获取设备信息
+        int userId = pAlarmer.lUserID;
+        HaiKangPeopleDeviceConfig deviceConfig = PeopleDeviceConfigs.get(userId);
+        if (deviceConfig == null) {
+            log.warn("userId:{} 未获取到设备配置信息", pAlarmer.lUserID);
+            return true;
+        }
+        String ip = deviceConfig.getIp();
+        Integer port = deviceConfig.getPort();
+        Direction direction = deviceConfig.getDirection();
+        String deviceLocation = deviceConfig.getPosition();
         //通道录像参数配置
         HCNetSDK.NET_DVR_PDC_ALRAM_INFO msg = new HCNetSDK.NET_DVR_PDC_ALRAM_INFO();
         msg.write();
@@ -122,19 +133,6 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
         Pointer pPDCInfo = strPDCResult.getPointer();
         pPDCInfo.write(0, pAlarmInfo.getByteArray(0, strPDCResult.size()), 0, strPDCResult.size());
         strPDCResult.read();
-        int userId = pAlarmer.lUserID;
-        // 根据userId获取设备信息
-        HaiKangPeopleDeviceConfig deviceConfig = PeopleDeviceConfigs.get(userId);
-        String ip = null;
-        Integer port = null;
-        Direction direction = null;
-        String deviceLocation = null;
-        if (deviceConfig != null) {
-            ip = deviceConfig.getIp();
-            port = deviceConfig.getPort();
-            deviceConfig.getDirection();
-            deviceLocation = deviceConfig.getPosition();
-        }
         //单帧统计结果
         if (strPDCResult.byMode == 0) {
             strPDCResult.uStatModeParam.setType(HCNetSDK.NET_DVR_STATFRAME.class);
