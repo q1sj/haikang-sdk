@@ -1,3 +1,20 @@
 logging:
   level:
     com.xsy: debug
+device-configs:
+  people:
+    set:
+      - ip: 44.45.0.30
+        port: 18097
+        username: admin
+        password: tl123456
+        direction: UP
+        position: entrance
+  car:
+    set:
+      - ip: 44.45.1.50
+        port: 18087
+        direction: UP
+        position: in
+        username: admin
+        password: tz1234567
