@@ -3,19 +3,18 @@ package com.xsy.device.haikang.enums;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * 车辆品牌
  *
- * @author hxh
- * @date 2021/12/8 10:40
+ * @author Q1sj
+ * @date 2022.7.20 11:14
  */
 @Getter
 @AllArgsConstructor
-public enum VehicleBrandEnum {
+public enum HaiKangCarBrandEnum {
     //
     VLR_OTHER(0, ""),
     VLR_VOLKSWAGEN(1, "大众"),
@@ -272,18 +271,22 @@ public enum VehicleBrandEnum {
     VLR_HONGQI(230, "红旗"),
     ;
 
-    private Integer code;
-    private String name;
+    private static final Map<Integer, HaiKangCarBrandEnum> MAP;
 
+    static {
+        MAP = new HashMap<>();
+        for (HaiKangCarBrandEnum value : values()) {
+            MAP.put(value.code, value);
+        }
+    }
 
     /**
-     * 将枚举类转为map
-     *
-     * @return
+     * {@link com.xsy.device.haikang.sdk.lib.HCNetSDK.NET_DVR_VEHICLE_INFO#wVehicleLogoRecog}
      */
-    public static Map<Integer, String> toMap() {
-        Map<Integer, String> stringMap = Arrays.stream(VehicleBrandEnum.values())
-                .collect(Collectors.toMap(VehicleBrandEnum::getCode, VehicleBrandEnum::getName, (k1, k2) -> k1));
-        return stringMap;
+    public final int code;
+    public final String desc;
+
+    public static HaiKangCarBrandEnum getByCode(int code) {
+        return MAP.get(code);
     }
 }

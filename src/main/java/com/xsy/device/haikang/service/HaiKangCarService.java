@@ -6,9 +6,10 @@ import com.xsy.device.config.DeviceException;
 import com.xsy.device.config.DeviceTypeEnum;
 import com.xsy.device.haikang.config.CarDeviceConfigs;
 import com.xsy.device.haikang.config.HaiKangCarDeviceConfig;
-import com.xsy.device.haikang.enums.VehicleBrandEnum;
-import com.xsy.device.haikang.enums.VehicleColorEnum;
-import com.xsy.device.haikang.enums.VehicleTypeEnum;
+import com.xsy.device.haikang.enums.HaiKangCarBrandEnum;
+import com.xsy.device.haikang.enums.HaiKangCarColorEnum;
+import com.xsy.device.haikang.enums.HaiKangCarNoColorEnum;
+import com.xsy.device.haikang.enums.HaiKangCarTypeEnum;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import com.xsy.device.haikang.sdk.lib.Module;
 import lombok.Data;
@@ -19,7 +20,6 @@ import java.nio.ByteBuffer;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.Map;
 
 /**
  * 海康卡口对接
@@ -106,10 +106,11 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
     public boolean invoke(int lCommand, HCNetSDK.NET_DVR_ALARMER pAlarmer, Pointer pAlarmInfo, int dwBufLen, Pointer pUser) {
         if (lCommand != HCNetSDK.COMM_ITS_PLATE_RESULT) {
             log.warn("lCommand:{}不是卡口事件", lCommand);
+            return false;
         }
         HaiKangCarDeviceConfig haiKangCarDeviceConfig = CarDeviceConfigs.get(pAlarmer.lUserID);
         if (haiKangCarDeviceConfig == null) {
-            log.warn("userId:{} 为获取到设备配置信息", pAlarmer.lUserID);
+            log.warn("userId:{} 未获取到设备配置信息", pAlarmer.lUserID);
             return true;
         }
 
@@ -136,61 +137,15 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
             log.error(e.getMessage(), e);
         }
         // 车辆类型
-        Map<Integer, String> typeMap = VehicleTypeEnum.toMap();
         int vehicleType = msg.byVehicleType;
-        switch (vehicleType) {
-            case 1:
-            case 3:
-            case 4:
-            case 9:
-            case 13:
-            case 14:
-            case 23:
-            case 24:
-            case 25:
-                carInfo.setCarType("01");
-                break;
-            case 10:
-            case 26:
-                carInfo.setCarType("02");
-                break;
-            case 2:
-            case 5:
-                carInfo.setCarType("03");
-                break;
-            default:
-                carInfo.setCarType("04");
-                carInfo.setOtherCarType(typeMap.get(vehicleType) == null ? "未知" : typeMap.get(vehicleType));
-                break;
-        }
+        carInfo.setCarType(HaiKangCarTypeEnum.getByCode(vehicleType));
         // 车牌颜色
         int byColor = msg.struPlateInfo.byColor;
-        switch (byColor) {
-            case 0:
-                carInfo.setCarNoColor("01");
-                break;
-            case 1:
-                carInfo.setCarNoColor("03");
-                break;
-            case 2:
-                carInfo.setCarNoColor("02");
-                break;
-            case 3:
-                carInfo.setCarNoColor("04");
-                break;
-            case 4:
-                carInfo.setCarNoColor("05");
-                break;
-            default:
-                carInfo.setCarNoColor("06");
-                break;
-        }
+        carInfo.setCarNoColor(HaiKangCarNoColorEnum.getByCode(byColor));
         // 车辆品牌
-        Map<Integer, String> carTypeMap = VehicleBrandEnum.toMap();
-        carInfo.setCarBrand(carTypeMap.get((int) msg.struVehicleInfo.wVehicleLogoRecog) == null ? "" : carTypeMap.get((int) msg.struVehicleInfo.byVehicleLogoRecog));
+        carInfo.setCarBrand(HaiKangCarBrandEnum.getByCode(msg.struVehicleInfo.wVehicleLogoRecog));
         // 车身颜色
-        Map<Integer, String> colorMap = VehicleColorEnum.toMap();
-        carInfo.setCarColor(colorMap.get((int) msg.struVehicleInfo.byColor) == null ? "" : colorMap.get((int) msg.struVehicleInfo.byColor));
+        carInfo.setCarColor(HaiKangCarColorEnum.getByCode(msg.struVehicleInfo.byColor));
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         try {
             carInfo.setRecordTime(sdf.parse(msg.struSnapFirstPicTime.toString()));
@@ -221,20 +176,19 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         /**
          * 车牌颜色
          */
-        private String carNoColor;
+        private HaiKangCarNoColorEnum carNoColor;
         /**
          * 车辆类型
          */
-        private String carType;
-        private String otherCarType;
+        private HaiKangCarTypeEnum carType;
         /**
          * 车辆品牌
          */
-        private String carBrand;
+        private HaiKangCarBrandEnum carBrand;
         /**
          * 车身颜色
          */
-        private String carColor;
+        private HaiKangCarColorEnum carColor;
         /**
          * 记录时间
          */

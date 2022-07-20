@@ -71,7 +71,7 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
 
 
     /**
-     * 根据userId找到设备类型,再调用对应的invoke方法
+     * 根据lCommand找到具体实现类,再调用对应的invoke方法
      *
      * @param lCommand
      * @param pAlarmer
@@ -82,17 +82,13 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
      */
     @Override
     public boolean invoke(int lCommand, HCNetSDK.NET_DVR_ALARMER pAlarmer, Pointer pAlarmInfo, int dwBufLen, Pointer pUser) {
-        int userId = pAlarmer.lUserID;
-        BaseDeviceDockingConfig deviceConfig = getDeviceConfig(userId);
-        DeviceTypeEnum type = deviceConfig.getType();
-        switch (type) {
-            case car:
+        switch (lCommand) {
+            case HCNetSDK.COMM_ITS_PLATE_RESULT:
                 return haiKangCarService.invoke(lCommand, pAlarmer, pAlarmInfo, dwBufLen, pUser);
-            case people:
+            case HCNetSDK.COMM_ALARM_PDC:
                 return haiKangPeopleService.invoke(lCommand, pAlarmer, pAlarmInfo, dwBufLen, pUser);
-            case toilet:
             default:
-                log.warn("lUserID:{}未找到设配配置", userId);
+                log.warn("lCommand:{} 未实现", lCommand);
                 return false;
         }
     }
