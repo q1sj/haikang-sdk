@@ -2,22 +2,24 @@ logging:
   level:
     com.xsy: debug
 device-configs:
-  people:
-    set:
-#      - ip: 127.0.0.1
-#        port: 1234
-#        username: admin
-#        password: admin
-#        direction: UP
-#        position: entrance
-  car:
-    set:
-      - ip: 44.45.1.50
-        port: 18087
-        direction: UP
-        position: in
-        username: admin
-        password: tz1234567
+  haikang:
+    people:
+      set:
+      #      - ip: 127.0.0.1
+      #        port: 1234
+      #        username: admin
+      #        password: admin
+      #        direction: UP
+      #        position: entrance
+      car:
+        set:
+          - ip: 44.45.1.50
+            port: 18087
+            direction: UP
+            position: in
+            username: admin
+            password: tz1234567
+
 
 push:
   restId: #33010100G25

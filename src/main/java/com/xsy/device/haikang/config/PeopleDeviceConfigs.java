@@ -14,7 +14,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
  */
 @Data
 @Component
-@ConfigurationProperties(prefix = "device-configs.people", ignoreInvalidFields = true)
+@ConfigurationProperties(prefix = "device-configs.haikang.people", ignoreInvalidFields = true)
 public class PeopleDeviceConfigs {
     private Set<HaiKangPeopleDeviceConfig> set;
     public static Set<HaiKangPeopleDeviceConfig> staticSet;

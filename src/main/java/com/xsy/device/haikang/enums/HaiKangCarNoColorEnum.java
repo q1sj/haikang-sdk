@@ -10,8 +10,8 @@ import lombok.AllArgsConstructor;
 public enum HaiKangCarNoColorEnum {
     // 海康车牌颜色
     BLUE(0, "蓝色"),
-    WRITE(2, "白色"),
     YELLOW(1, "黄色"),
+    WRITE(2, "白色"),
     BLACK(3, "黑色"),
     GREEN(4, "绿色"),
     OTHER(-1, "其他"),
