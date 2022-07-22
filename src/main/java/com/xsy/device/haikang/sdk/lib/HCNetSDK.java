@@ -1,7 +1,7 @@
 package com.xsy.device.haikang.sdk.lib;
 
 import com.sun.jna.*;
-import com.sun.jna.examples.win32.W32API;
+//import com.sun.jna.examples.win32.W32API;
 import com.sun.jna.ptr.ByteByReference;
 import com.sun.jna.ptr.IntByReference;
 import com.sun.jna.ptr.ShortByReference;
@@ -3773,7 +3773,7 @@ DVR实现巡航数据结构
     public static class NET_DVR_CLIENTINFO extends Structure {
         public int lChannel;
         public int lLinkMode;
-        public W32API.HWND hPlayWnd;
+//        public W32API.HWND hPlayWnd;
         public String sMultiCastIP;
     }
 
@@ -3782,7 +3782,7 @@ DVR实现巡航数据结构
         public int lChannel;//通道号
         public int dwStreamType;    // 码流类型，0-主码流，1-子码流，2-码流3，3-码流4, 4-码流5,5-码流6,7-码流7,8-码流8,9-码流9,10-码流10
         public int dwLinkMode;// 0：TCP方式,1：UDP方式,2：多播方式,3 - RTP方式，4-RTP/RTSP,5-RSTP/HTTP ,6- HRUDP（可靠传输） ,7-RTSP/HTTPS
-        public W32API.HWND hPlayWnd;//播放窗口的句柄,为NULL表示不播放图象
+//        public W32API.HWND hPlayWnd;//播放窗口的句柄,为NULL表示不播放图象
         public int bBlocked;  //0-非阻塞取流, 1-阻塞取流, 如果阻塞SDK内部connect失败将会有5s的超时才能够返回,不适合于轮询取流操作.
         public int bPassbackRecord; //0-不启用录像回传,1启用录像回传
         public byte byPreviewMode;//预览模式，0-正常预览，1-延迟预览
@@ -4073,7 +4073,7 @@ DVR实现巡航数据结构
         public NET_DVR_STREAM_INFO struIDInfo;
         public NET_DVR_TIME        struBeginTime;
         public NET_DVR_TIME        struEndTime;
-        public W32API.HWND hWnd;
+//        public W32API.HWND hWnd;
         public byte byDrawFrame; //0:不抽帧，1：抽帧
         public byte byVolumeType;  //0-普通录像卷  1-存档卷
         public byte byVolumeNum;  //卷号，目前指存档卷号
@@ -8382,9 +8382,9 @@ DVR实现巡航数据结构
     public static interface FExceptionCallBack extends Callback {  // extends StdCallCallback {
         public void invoke(int dwType, int lUserID, int lHandle, Pointer pUser);
     }
-    public static interface FDrawFun extends Callback {  // extends StdCallCallback {
+    /*public static interface FDrawFun extends Callback {  // extends StdCallCallback {
         public void invoke(int lRealHandle, W32API.HDC hDc, int dwUser);
-    }
+    }*/
 
     public static interface FStdDataCallBack extends Callback {  // extends StdCallCallback {
         public void invoke(int lRealHandle, int dwDataType, ByteByReference pBuffer, int dwBufSize, int dwUser);
@@ -8488,7 +8488,7 @@ DVR实现巡航数据结构
     int  NET_DVR_RealPlay_V30(int lUserID, NET_DVR_CLIENTINFO lpClientInfo, FRealDataCallBack_V30 fRealDataCallBack_V30, Pointer pUser, boolean bBlocked);
     int  NET_DVR_RealPlay_V40(int lUserID, NET_DVR_PREVIEWINFO lpPreviewInfo, FRealDataCallBack_V30 fRealDataCallBack_V30, Pointer pUser);
     boolean  NET_DVR_StopRealPlay(int lRealHandle);
-    boolean  NET_DVR_RigisterDrawFun(int lRealHandle, FDrawFun fDrawFun, int dwUser);
+//    boolean  NET_DVR_RigisterDrawFun(int lRealHandle, FDrawFun fDrawFun, int dwUser);
     boolean  NET_DVR_SetPlayerBufNumber(int lRealHandle, int dwBufNum);
     boolean  NET_DVR_ThrowBFrame(int lRealHandle, int dwNum);
     boolean  NET_DVR_SetAudioMode(int dwMode);
@@ -8554,8 +8554,8 @@ DVR实现巡航数据结构
     int  NET_DVR_FindFile_Card(int lUserID, int lChannel, int dwFileType, NET_DVR_TIME lpStartTime, NET_DVR_TIME lpStopTime);
     boolean  NET_DVR_LockFileByName(int lUserID, String sLockFileName);
     boolean  NET_DVR_UnlockFileByName(int lUserID, String sUnlockFileName);
-    int  NET_DVR_PlayBackByName(int lUserID, String sPlayBackFileName, W32API.HWND hWnd);
-    int  NET_DVR_PlayBackByTime(int lUserID, int lChannel, NET_DVR_TIME lpStartTime, NET_DVR_TIME lpStopTime, W32API.HWND hWnd);
+//    int  NET_DVR_PlayBackByName(int lUserID, String sPlayBackFileName, W32API.HWND hWnd);
+//    int  NET_DVR_PlayBackByTime(int lUserID, int lChannel, NET_DVR_TIME lpStartTime, NET_DVR_TIME lpStopTime, W32API.HWND hWnd);
     int  NET_DVR_PlayBackByTime_V40(int lUserID, NET_DVR_VOD_PARA pVodPara);
     boolean  NET_DVR_PlayBackControl(int lPlayHandle, int dwControlCode, int dwInValue, IntByReference LPOutValue);
     boolean  NET_DVR_PlayBackControl_V40(int lPlayHandle, int dwControlCode, Pointer lpInBuffer, int dwInLen, Pointer lpOutBuffer, IntByReference lpOutLen);
