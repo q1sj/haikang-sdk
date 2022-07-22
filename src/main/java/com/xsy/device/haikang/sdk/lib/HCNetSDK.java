@@ -5,6 +5,7 @@ import com.sun.jna.examples.win32.W32API;
 import com.sun.jna.ptr.ByteByReference;
 import com.sun.jna.ptr.IntByReference;
 import com.sun.jna.ptr.ShortByReference;
+import com.xsy.device.haikang.sdk.LibLoadUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -12,8 +13,7 @@ import java.util.List;
 //SDK接口说明,HCNetSDK.dll
 public interface HCNetSDK extends Library {
 
-    public static HCNetSDK INSTANCE = (HCNetSDK) Native.loadLibrary("hcnetsdk",
-            HCNetSDK.class);
+    public static HCNetSDK INSTANCE = LibLoadUtils.load();
     /***宏定义***/
     //常量
 

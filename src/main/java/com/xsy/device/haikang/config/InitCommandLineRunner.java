@@ -30,10 +30,6 @@ public class InitCommandLineRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        if ("dev".equals(env)) {
-            log.warn("dev环境不初始化sdk");
-            return;
-        }
         long start = System.currentTimeMillis();
         log.info("InitCommandLineRunner start...");
         Module.init();
