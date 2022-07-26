@@ -2,11 +2,10 @@ package com.xsy.device.haikang.service;
 
 import com.sun.jna.Pointer;
 import com.xsy.device.config.BaseDeviceDockingConfig;
-import com.xsy.device.config.DeviceTypeEnum;
-import com.xsy.device.haikang.config.CarDeviceConfigs;
+import com.xsy.device.haikang.config.HaiKangCarDeviceConfigs;
 import com.xsy.device.haikang.config.HaiKangCarDeviceConfig;
 import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
-import com.xsy.device.haikang.config.PeopleDeviceConfigs;
+import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfigs;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import lombok.extern.slf4j.Slf4j;
 
@@ -31,17 +30,17 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
 
     public static Set<BaseDeviceDockingConfig> getConfigs() {
         HashSet<BaseDeviceDockingConfig> configs = new HashSet<>();
-        configs.addAll(PeopleDeviceConfigs.staticSet);
-        configs.addAll(CarDeviceConfigs.staticSet);
+        configs.addAll(HaiKangPeopleDeviceConfigs.staticSet);
+        configs.addAll(HaiKangCarDeviceConfigs.staticSet);
         return configs;
     }
 
     public static BaseDeviceDockingConfig getDeviceConfig(int userId) {
-        HaiKangPeopleDeviceConfig peopleDeviceConfig = PeopleDeviceConfigs.get(userId);
+        HaiKangPeopleDeviceConfig peopleDeviceConfig = HaiKangPeopleDeviceConfigs.get(userId);
         if (peopleDeviceConfig != null) {
             return peopleDeviceConfig;
         }
-        return CarDeviceConfigs.get(userId);
+        return HaiKangCarDeviceConfigs.get(userId);
     }
 
     /**

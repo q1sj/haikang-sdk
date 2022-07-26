@@ -20,7 +20,7 @@ maven增加依赖
 <dependency>
     <groupId>com.xsy</groupId>
     <artifactId>haikang-sdk</artifactId>
-    <version>2.0-releases</version>
+    <version>2.1-releases</version>
 </dependency>
 ```
 spring boot启动类增加注解  

@@ -4,7 +4,7 @@ import com.sun.jna.Pointer;
 import com.xsy.device.config.DeviceConfigService;
 import com.xsy.device.config.DeviceException;
 import com.xsy.device.config.DeviceTypeEnum;
-import com.xsy.device.haikang.config.CarDeviceConfigs;
+import com.xsy.device.haikang.config.HaiKangCarDeviceConfigs;
 import com.xsy.device.haikang.config.HaiKangCarDeviceConfig;
 import com.xsy.device.haikang.enums.HaiKangCarBrandEnum;
 import com.xsy.device.haikang.enums.HaiKangCarColorEnum;
@@ -43,7 +43,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
      * @param config   卡口设备配置信息
      * @param carInfo  卡口抓拍车辆信息
      * @param picBytes 图片字节流 本地存储代码参考{@link SimpleHaiKangCarServiceImpl#savePic(HaiKangCarDeviceConfig, CarInfo, byte[])}
-     * @return 图片存储信息 可以是path,url,fileId,只要是能够找到对应图片即可
+     * @return 图片存储信息 可以是path,url,base64,fileId,根据业务自定义
      */
     public abstract String savePic(HaiKangCarDeviceConfig config, CarInfo carInfo, byte[] picBytes);
 
@@ -74,14 +74,14 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
             throw new DeviceException(ip + ":" + port + "布防失败");
         }
         config.setOnline(true);
-        CarDeviceConfigs.staticSet.add(config);
+        HaiKangCarDeviceConfigs.staticSet.add(config);
     }
 
     @Override
     public void logout(HaiKangCarDeviceConfig config) throws DeviceException {
         String ip = config.getIp();
         Integer port = config.getPort();
-        HaiKangCarDeviceConfig deviceConfig = CarDeviceConfigs.get(ip, port);
+        HaiKangCarDeviceConfig deviceConfig = HaiKangCarDeviceConfigs.get(ip, port);
         if (deviceConfig == null) {
             throw new DeviceException(ip + ":" + port + "不存在");
         }
@@ -99,7 +99,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         } else {
             throw new DeviceException(ip + ":" + port + "登出失败");
         }
-        CarDeviceConfigs.staticSet.remove(deviceConfig);
+        HaiKangCarDeviceConfigs.staticSet.remove(deviceConfig);
     }
 
     @Override
@@ -108,7 +108,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
             log.warn("lCommand:{}不是卡口事件", lCommand);
             return false;
         }
-        HaiKangCarDeviceConfig haiKangCarDeviceConfig = CarDeviceConfigs.get(pAlarmer.lUserID);
+        HaiKangCarDeviceConfig haiKangCarDeviceConfig = HaiKangCarDeviceConfigs.get(pAlarmer.lUserID);
         if (haiKangCarDeviceConfig == null) {
             log.warn("userId:{} 未获取到设备配置信息", pAlarmer.lUserID);
             return true;

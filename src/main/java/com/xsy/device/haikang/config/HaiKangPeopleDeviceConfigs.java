@@ -14,10 +14,10 @@ import java.util.concurrent.CopyOnWriteArraySet;
  */
 @Data
 @Component
-@ConfigurationProperties(prefix = "device-configs.haikang.car", ignoreInvalidFields = true)
-public class CarDeviceConfigs {
-    private Set<HaiKangCarDeviceConfig> set;
-    public static Set<HaiKangCarDeviceConfig> staticSet;
+@ConfigurationProperties(prefix = "device-configs.haikang.people", ignoreInvalidFields = true)
+public class HaiKangPeopleDeviceConfigs {
+    private Set<HaiKangPeopleDeviceConfig> set;
+    public static Set<HaiKangPeopleDeviceConfig> staticSet;
 
     @PostConstruct
     public void init() {
@@ -29,8 +29,8 @@ public class CarDeviceConfigs {
         staticSet = set;
     }
 
-    public static HaiKangCarDeviceConfig get(int userId) {
-        for (HaiKangCarDeviceConfig deviceConfig : staticSet) {
+    public static HaiKangPeopleDeviceConfig get(int userId) {
+        for (HaiKangPeopleDeviceConfig deviceConfig : staticSet) {
             if (Objects.equals(deviceConfig.getUserId(), userId)) {
                 return deviceConfig;
             }
@@ -38,8 +38,8 @@ public class CarDeviceConfigs {
         return null;
     }
 
-    public static HaiKangCarDeviceConfig get(String ip, Integer port) {
-        for (HaiKangCarDeviceConfig config : staticSet) {
+    public static HaiKangPeopleDeviceConfig get(String ip, Integer port) {
+        for (HaiKangPeopleDeviceConfig config : staticSet) {
             if (config.getIp().equals(ip) && config.getPort().equals(port)) {
                 return config;
             }

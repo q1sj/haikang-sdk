@@ -6,7 +6,7 @@ import com.xsy.device.config.DeviceException;
 import com.xsy.device.config.DeviceTypeEnum;
 import com.xsy.device.config.Direction;
 import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
-import com.xsy.device.haikang.config.PeopleDeviceConfigs;
+import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfigs;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import com.xsy.device.haikang.sdk.lib.Module;
 import lombok.extern.slf4j.Slf4j;
@@ -65,14 +65,14 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
             throw new DeviceException(ip + ":" + port + "布防失败");
         }
         config.setOnline(true);
-        PeopleDeviceConfigs.staticSet.add(config);
+        HaiKangPeopleDeviceConfigs.staticSet.add(config);
     }
 
     @Override
     public void logout(HaiKangPeopleDeviceConfig config) throws DeviceException {
         String ip = config.getIp();
         Integer port = config.getPort();
-        HaiKangPeopleDeviceConfig deviceConfig = PeopleDeviceConfigs.get(ip, port);
+        HaiKangPeopleDeviceConfig deviceConfig = HaiKangPeopleDeviceConfigs.get(ip, port);
         if (deviceConfig == null) {
             throw new DeviceException(ip + ":" + port + "不存在");
         }
@@ -90,7 +90,7 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
         } else {
             throw new DeviceException(ip + ":" + port + "登出失败");
         }
-        PeopleDeviceConfigs.staticSet.remove(deviceConfig);
+        HaiKangPeopleDeviceConfigs.staticSet.remove(deviceConfig);
     }
 
     /**
@@ -112,7 +112,7 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
         }
         // 根据userId获取设备信息
         int userId = pAlarmer.lUserID;
-        HaiKangPeopleDeviceConfig deviceConfig = PeopleDeviceConfigs.get(userId);
+        HaiKangPeopleDeviceConfig deviceConfig = HaiKangPeopleDeviceConfigs.get(userId);
         if (deviceConfig == null) {
             log.warn("userId:{} 未获取到设备配置信息", pAlarmer.lUserID);
             return true;
