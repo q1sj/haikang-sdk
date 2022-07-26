@@ -13,7 +13,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.support.AbstractApplicationContext;
 import org.springframework.context.support.GenericApplicationContext;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.*;
 
 /**
@@ -23,8 +25,8 @@ import java.util.concurrent.*;
 @Slf4j
 public class Main {
 
-    public static void main(String[] args) {
-        DeviceConfigContext context = new DeviceConfigContext(Arrays.asList(new SimpleHaiKangCarServiceImpl(), new SimpleHaiKangPeopleServiceImpl()));
+    public static void main(String[] args) throws Exception {
+        /*DeviceConfigContext context = new DeviceConfigContext(Arrays.asList(new SimpleHaiKangCarServiceImpl(), new SimpleHaiKangPeopleServiceImpl()));
 
         try {
             // 是否属于父类
@@ -38,7 +40,7 @@ public class Main {
             }
         } catch (ClassNotFoundException e) {
             e.printStackTrace();
-        }
+        }*/
     }
 
     public static Runnable runnable(String msg) {

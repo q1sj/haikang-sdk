@@ -4,7 +4,6 @@ import com.sun.jna.Native;
 import com.xsy.device.config.DeviceException;
 import com.xsy.device.haikang.Application;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
-import com.xsy.device.haikang.sdk.lib.Module;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.File;

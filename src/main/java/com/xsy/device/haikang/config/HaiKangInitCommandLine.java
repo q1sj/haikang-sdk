@@ -18,20 +18,20 @@ import java.util.Set;
  */
 @Slf4j
 @Component
-public class InitCommandLineRunner implements CommandLineRunner {
+public class HaiKangInitCommandLine implements CommandLineRunner {
     private final HaiKangServiceContext haiKangServiceContext;
     @Value("${spring.profiles.active}")
     private String env;
 
-    public InitCommandLineRunner(@Autowired(required = false) HaiKangPeopleService haiKangPeopleService,
-                                 @Autowired(required = false) HaiKangCarService haiKangCarService) {
+    public HaiKangInitCommandLine(@Autowired(required = false) HaiKangPeopleService haiKangPeopleService,
+                                  @Autowired(required = false) HaiKangCarService haiKangCarService) {
         this.haiKangServiceContext = new HaiKangServiceContext(haiKangPeopleService, haiKangCarService);
     }
 
     @Override
     public void run(String... args) throws Exception {
         long start = System.currentTimeMillis();
-        log.info("InitCommandLineRunner start...");
+        log.info("海康sdk初始化 start...");
         Module.init();
         Module.setSDKLocalCfg();
         // 设置异常回调
@@ -48,6 +48,6 @@ public class InitCommandLineRunner implements CommandLineRunner {
                 log.error(e.getMessage(), e);
             }
         }
-        log.info("InitCommandLineRunner end... 耗时:{}ms", System.currentTimeMillis() - start);
+        log.info("海康sdk初始化 end... 耗时:{}ms", System.currentTimeMillis() - start);
     }
 }
