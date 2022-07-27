@@ -24,20 +24,20 @@ public class ServiceTest {
 
     @Test
     public void login() throws IOException {
-        HaiKangPeopleDeviceConfig config = new HaiKangPeopleDeviceConfig();
-//        config.setUserId();
-//        config.setArmedHandle();
-//        config.setOnline();
-//        config.setChannel(0);
-        config.setUsername("admin");
-        config.setPassword("tl123456");
-        config.setPosition(PeopleDevicePosition.entrance.name());
-        config.setIp("44.45.0.30");
-        config.setPort(18097);
-        config.setType(DeviceTypeEnum.people);
-        config.setDirection(Direction.UP);
+//        HaiKangPeopleDeviceConfig config = new HaiKangPeopleDeviceConfig();
+////        config.setUserId();
+////        config.setArmedHandle();
+////        config.setOnline();
+////        config.setChannel(0);
+//        config.setUsername("admin");
+//        config.setPassword("tl123456");
+//        config.setPosition(PeopleDevicePosition.entrance.name());
+//        config.setIp("44.45.0.30");
+//        config.setPort(18097);
+//        config.setType(DeviceTypeEnum.people);
+//        config.setDirection(Direction.UP);
 
-        deviceConfigService.login(config);
+//        deviceConfigService.login(config);
         System.in.read();
     }
 }
