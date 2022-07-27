@@ -37,6 +37,8 @@ spring boot启动类增加注解
 如果需要在项目启动后动态登台登录登出设备,调用DeviceConfigService接口对应实现类的login,logout  
 
 ### 客流
+在摄像机后台配置推送  
+![](./people.png)
 继承com.xsy.device.haikang.service.HaiKangPeopleService  
 实现抽象方法:handle方法,handleSingleFrame方法(可以参考push项目)  
 将实现类注册到spring容器
