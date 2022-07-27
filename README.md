@@ -1,6 +1,7 @@
 # 海康SDK封装
 海康sdk为c语言开发,java需要使用jna调用,非常复杂,本项目对sdk做了一次封装,简化操作  
 目前封装了卡口,客流
+windows环境 布防失败 原因未知 NET_DVR_LOAD_HCALARM_SDK_ERROR 109 报警组件加载失败
 ## 环境配置
 pom中配置maven私服
 ```xml

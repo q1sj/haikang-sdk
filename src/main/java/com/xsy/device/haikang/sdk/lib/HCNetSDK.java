@@ -1,7 +1,9 @@
 package com.xsy.device.haikang.sdk.lib;
 
-import com.sun.jna.*;
-//import com.sun.jna.examples.win32.W32API;
+import com.sun.jna.Callback;
+import com.sun.jna.Library;
+import com.sun.jna.Pointer;
+import com.sun.jna.Union;
 import com.sun.jna.ptr.ByteByReference;
 import com.sun.jna.ptr.IntByReference;
 import com.sun.jna.ptr.ShortByReference;
