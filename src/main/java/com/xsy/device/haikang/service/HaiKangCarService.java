@@ -57,6 +57,10 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         if (DeviceTypeEnum.car != config.getType()) {
             throw new DeviceException("设备类型不匹配");
         }
+        if (HaiKangCarDeviceConfigs.staticSet.contains(config) || config.getUserId() != null) {
+            log.warn("{}:{} 已登录,重新登陆", config.getIp(), config.getPort());
+            logout(config);
+        }
         log.debug("login:{}", config);
         // 注册
         String ip = config.getIp();
@@ -89,6 +93,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         boolean closeArmed = Module.closeArmed(deviceConfig.getArmedHandle());
         if (closeArmed) {
             log.info("{}:{} 撤防成功", ip, port);
+            config.setArmedHandle(null);
         } else {
             throw new DeviceException(ip + ":" + port + "撤防失败");
         }
@@ -96,6 +101,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         boolean logout = Module.logout(deviceConfig.getUserId());
         if (logout) {
             log.info("{}:{} 登出成功", ip, port);
+            config.setUserId(null);
         } else {
             throw new DeviceException(ip + ":" + port + "登出失败");
         }
