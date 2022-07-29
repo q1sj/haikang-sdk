@@ -1,6 +1,6 @@
 package com.xsy.device.haikang.config;
 
-import com.xsy.device.config.BaseDeviceDockingConfig;
+import com.xsy.device.config.BaseDeviceConfig;
 import com.xsy.device.haikang.sdk.callback.ExceptionCallback;
 import com.xsy.device.haikang.sdk.lib.Module;
 import com.xsy.device.haikang.service.*;
@@ -40,8 +40,8 @@ public class HaiKangInitCommandLine implements CommandLineRunner {
         // sdk全局只能设置一个回调对象,所以这里使用context对象,根据userId判断设备类型 再调用具体设备类型对应回调方法
         Module.setMessCallback(haiKangServiceContext);
         // 启动时读取配置文件中设备配置,后续也可以通过 DeviceConfigService的login,logout方法动态调整设备
-        Set<BaseDeviceDockingConfig> configs = HaiKangServiceContext.getConfigs();
-        for (BaseDeviceDockingConfig config : configs) {
+        Set<BaseDeviceConfig> configs = HaiKangServiceContext.getConfigs();
+        for (BaseDeviceConfig config : configs) {
             try {
                 haiKangServiceContext.login(config);
             } catch (Exception e) {

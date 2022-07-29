@@ -1,9 +1,9 @@
 package com.xsy.device.haikang.service;
 
 import com.sun.jna.Pointer;
-import com.xsy.device.config.BaseDeviceDockingConfig;
-import com.xsy.device.haikang.config.HaiKangCarDeviceConfigs;
+import com.xsy.device.config.BaseDeviceConfig;
 import com.xsy.device.haikang.config.HaiKangCarDeviceConfig;
+import com.xsy.device.haikang.config.HaiKangCarDeviceConfigs;
 import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
 import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfigs;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
@@ -28,14 +28,14 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
         this.haiKangCarService = haiKangCarService != null ? haiKangCarService : new SimpleHaiKangCarServiceImpl();
     }
 
-    public static Set<BaseDeviceDockingConfig> getConfigs() {
-        HashSet<BaseDeviceDockingConfig> configs = new HashSet<>();
+    public static Set<BaseDeviceConfig> getConfigs() {
+        HashSet<BaseDeviceConfig> configs = new HashSet<>();
         configs.addAll(HaiKangPeopleDeviceConfigs.staticSet);
         configs.addAll(HaiKangCarDeviceConfigs.staticSet);
         return configs;
     }
 
-    public static BaseDeviceDockingConfig getDeviceConfig(int userId) {
+    public static BaseDeviceConfig getDeviceConfig(int userId) {
         HaiKangPeopleDeviceConfig peopleDeviceConfig = HaiKangPeopleDeviceConfigs.get(userId);
         if (peopleDeviceConfig != null) {
             return peopleDeviceConfig;
@@ -48,7 +48,7 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
      *
      * @param config
      */
-    public void login(BaseDeviceDockingConfig config) {
+    public void login(BaseDeviceConfig config) {
         if (config instanceof HaiKangPeopleDeviceConfig) {
             haiKangPeopleService.login((HaiKangPeopleDeviceConfig) config);
             return;
@@ -58,7 +58,7 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
         }
     }
 
-    public void logout(BaseDeviceDockingConfig config) {
+    public void logout(BaseDeviceConfig config) {
         if (config instanceof HaiKangPeopleDeviceConfig) {
             haiKangPeopleService.logout((HaiKangPeopleDeviceConfig) config);
             return;

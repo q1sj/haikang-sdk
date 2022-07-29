@@ -1,7 +1,7 @@
 package com.xsy.device.haikang.sdk.callback;
 
 import com.sun.jna.Pointer;
-import com.xsy.device.config.BaseDeviceDockingConfig;
+import com.xsy.device.config.BaseDeviceConfig;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import com.xsy.device.haikang.service.HaiKangServiceContext;
 import lombok.AllArgsConstructor;
@@ -43,7 +43,7 @@ public class ExceptionCallback implements HCNetSDK.FExceptionCallBack {
             return;
         }
         log.error("异常回调 {} lUserID : {} lHandle : {} pUser : {}", exceptionEnum.msg, lUserID, lHandle, pUser);
-        BaseDeviceDockingConfig deviceConfig = HaiKangServiceContext.getDeviceConfig(lUserID);
+        BaseDeviceConfig deviceConfig = HaiKangServiceContext.getDeviceConfig(lUserID);
         switch (exceptionEnum) {
             case EXCEPTION_EXCHANGE:
             case EXCEPTION_ALARMRECONNECT:
