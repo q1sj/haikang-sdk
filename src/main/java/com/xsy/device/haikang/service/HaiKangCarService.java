@@ -57,9 +57,13 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         if (DeviceTypeEnum.car != config.getType()) {
             throw new DeviceException("设备类型不匹配");
         }
-        if (HaiKangCarDeviceConfigs.staticSet.contains(config) || config.getUserId() != null) {
-            log.warn("{}:{} 已登录,重新登陆", config.getIp(), config.getPort());
-            logout(config);
+        if (config.getUserId() != null || HaiKangCarDeviceConfigs.staticSet.contains(config)) {
+            // HaiKangCarDeviceConfig 重写了equals方法, 入参config userId为null也有可能contains为true
+            config = HaiKangCarDeviceConfigs.get(config.getIp(), config.getPort());
+            if (config != null && config.getUserId() != null) {
+                log.warn("{}:{} 已登录,重新登陆", config.getIp(), config.getPort());
+                logout(config);
+            }
         }
         log.debug("login:{}", config);
         // 注册

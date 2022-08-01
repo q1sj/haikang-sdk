@@ -5,6 +5,7 @@ import com.xsy.device.config.DeviceConfigService;
 import com.xsy.device.config.DeviceException;
 import com.xsy.device.config.DeviceTypeEnum;
 import com.xsy.device.config.Direction;
+import com.xsy.device.haikang.config.HaiKangCarDeviceConfigs;
 import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
 import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfigs;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
@@ -49,6 +50,15 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
         if (DeviceTypeEnum.people != config.getType()) {
             throw new DeviceException("设备类型不匹配");
         }
+        if (config.getUserId() != null || HaiKangPeopleDeviceConfigs.staticSet.contains(config)) {
+            // HaiKangPeopleDeviceConfig 重写了equals方法, 入参config userId为null也有可能contains为true
+            config = HaiKangPeopleDeviceConfigs.get(config.getIp(), config.getPort());
+            if (config != null && config.getUserId() != null) {
+                log.warn("{}:{} 已登录,重新登陆", config.getIp(), config.getPort());
+                logout(config);
+            }
+        }
+        log.debug("login:{}", config);
         // 注册
         String ip = config.getIp();
         Integer port = config.getPort();

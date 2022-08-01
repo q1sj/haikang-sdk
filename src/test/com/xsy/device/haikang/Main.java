@@ -1,7 +1,6 @@
 package com.xsy.device.haikang;
 
 import com.alibaba.fastjson.JSON;
-import com.xsy.device.config.BaseDeviceDockingConfig;
 import com.xsy.device.config.DeviceConfigContext;
 import com.xsy.device.config.DeviceConfigService;
 import com.xsy.device.haikang.config.HaiKangCarDeviceConfig;
@@ -56,7 +55,6 @@ public class Main {
 
     @AllArgsConstructor
     enum CarTypeEnum {
-        HaiKang(HaiKangCarDeviceConfig.class);
-        public final Class<? extends BaseDeviceDockingConfig> configClass;
+
     }
 }
