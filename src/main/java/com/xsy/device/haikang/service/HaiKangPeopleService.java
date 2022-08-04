@@ -8,6 +8,7 @@ import com.xsy.device.config.Direction;
 import com.xsy.device.haikang.config.HaiKangCarDeviceConfigs;
 import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
 import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfigs;
+import com.xsy.device.haikang.enums.HaiKangErrorCodeEnum;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import com.xsy.device.haikang.sdk.lib.Module;
 import lombok.extern.slf4j.Slf4j;
@@ -25,8 +26,8 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
      * {@link #invoke(int, HCNetSDK.NET_DVR_ALARMER, Pointer, int, Pointer)}解析完数据回调此方法
      *
      * @param config
-     * @param in
-     * @param out
+     * @param in     统计时间的段内总进人数
+     * @param out    统计时间的段内总出人数
      */
     public abstract void handle(HaiKangPeopleDeviceConfig config, int in, int out);
 
@@ -35,8 +36,8 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
      * {@link #invoke(int, HCNetSDK.NET_DVR_ALARMER, Pointer, int, Pointer)}解析完数据回调此方法
      *
      * @param config
-     * @param in
-     * @param out
+     * @param in     历史总进人数
+     * @param out    历史总出人数
      */
     public abstract void handleSingleFrame(HaiKangPeopleDeviceConfig config, int in, int out);
 
@@ -50,57 +51,59 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
         if (DeviceTypeEnum.people != config.getType()) {
             throw new DeviceException("设备类型不匹配");
         }
-        if (config.getUserId() != null || HaiKangPeopleDeviceConfigs.staticSet.contains(config)) {
-            // HaiKangPeopleDeviceConfig 重写了equals方法, 入参config userId为null也有可能contains为true
-            config = HaiKangPeopleDeviceConfigs.get(config.getIp(), config.getPort());
-            if (config != null && config.getUserId() != null) {
-                log.warn("{}:{} 已登录,重新登陆", config.getIp(), config.getPort());
-                logout(config);
-            }
+        // 如果配置缓存中存在,且登录句柄不为空的 说明之前已经登录 需要退出旧设备
+        HaiKangPeopleDeviceConfig oldConfig = HaiKangPeopleDeviceConfigs.get(config.getIp(), config.getPort());
+        if (oldConfig != null && oldConfig.getUserId() != null) {
+            log.warn("{}:{} 已登录,重新登陆", config.getIp(), config.getPort());
+            logout(config);
         }
         log.debug("login:{}", config);
+        HaiKangPeopleDeviceConfigs.add(config);
         // 注册
         String ip = config.getIp();
         Integer port = config.getPort();
         int userId = Module.register(ip, config.getUsername(), config.getPassword(), port.shortValue());
         config.setUserId(userId);
         if (userId == Module.REGISTER_FAIL_USER_ID) {
-            throw new DeviceException(ip + ":" + port + "注册失败");
+            int code = HCNetSDK.INSTANCE.NET_DVR_GetLastError();
+            HaiKangErrorCodeEnum errorCodeEnum = HaiKangErrorCodeEnum.getByCode(code);
+            throw new DeviceException(ip + ":" + port + "注册失败 error:" + code + " " + errorCodeEnum.desc);
         }
         // 布防
         int armedHandle = Module.setArmed(userId);
         if (armedHandle >= 0) {
             config.setArmedHandle(armedHandle);
         } else {
-            throw new DeviceException(ip + ":" + port + "布防失败");
+            int code = HCNetSDK.INSTANCE.NET_DVR_GetLastError();
+            HaiKangErrorCodeEnum errorCodeEnum = HaiKangErrorCodeEnum.getByCode(code);
+            throw new DeviceException(ip + ":" + port + "布防失败 error:" + code + " " + errorCodeEnum.desc);
         }
         config.setOnline(true);
-        HaiKangPeopleDeviceConfigs.staticSet.add(config);
     }
 
     @Override
     public void logout(HaiKangPeopleDeviceConfig config) throws DeviceException {
         String ip = config.getIp();
         Integer port = config.getPort();
-        HaiKangPeopleDeviceConfig deviceConfig = HaiKangPeopleDeviceConfigs.get(ip, port);
-        if (deviceConfig == null) {
+        config = HaiKangPeopleDeviceConfigs.get(ip, port);
+        if (config == null) {
             throw new DeviceException(ip + ":" + port + "不存在");
         }
         // 撤防
-        boolean closeArmed = Module.closeArmed(deviceConfig.getArmedHandle());
+        boolean closeArmed = Module.closeArmed(config.getArmedHandle());
         if (closeArmed) {
             log.info("{}:{} 撤防成功", ip, port);
         } else {
             throw new DeviceException(ip + ":" + port + "撤防失败");
         }
         // 登出
-        boolean logout = Module.logout(deviceConfig.getUserId());
+        boolean logout = Module.logout(config.getUserId());
         if (logout) {
             log.info("{}:{} 登出成功", ip, port);
         } else {
             throw new DeviceException(ip + ":" + port + "登出失败");
         }
-        HaiKangPeopleDeviceConfigs.staticSet.remove(deviceConfig);
+        HaiKangPeopleDeviceConfigs.remove(config);
     }
 
     /**
