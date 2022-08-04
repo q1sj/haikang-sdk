@@ -61,7 +61,7 @@ public enum HaiKangCarTypeEnum {
     }
 
     public static HaiKangCarTypeEnum getByCode(int code) {
-        return MAP.get(code);
+        return MAP.getOrDefault(code, VTR_RESULT_OTHER);
     }
 
 

@@ -287,7 +287,7 @@ public enum HaiKangCarBrandEnum {
     public final String desc;
 
     public static HaiKangCarBrandEnum getByCode(int code) {
-        return MAP.get(code);
+        return MAP.getOrDefault(code, VLR_OTHER);
     }
 
     @Override

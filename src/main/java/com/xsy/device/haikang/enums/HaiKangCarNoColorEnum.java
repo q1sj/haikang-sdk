@@ -28,7 +28,7 @@ public enum HaiKangCarNoColorEnum {
                 return value;
             }
         }
-        return null;
+        return OTHER;
     }
 
     @Override
