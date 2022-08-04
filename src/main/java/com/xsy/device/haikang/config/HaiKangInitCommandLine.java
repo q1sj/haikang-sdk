@@ -8,6 +8,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.Set;
@@ -17,6 +19,7 @@ import java.util.Set;
  * @date 2022.6.8 13:34
  */
 @Slf4j
+@Order(Ordered.LOWEST_PRECEDENCE - 2)
 @Component
 public class HaiKangInitCommandLine implements CommandLineRunner {
     private final HaiKangServiceContext haiKangServiceContext;
