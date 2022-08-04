@@ -1,23 +1,25 @@
 package com.xsy.device.haikang.config;
 
-import lombok.Data;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArraySet;
 
 /**
  * @author Q1sj
  */
-@Data
+@Setter
 @Component
 @ConfigurationProperties(prefix = "device-configs.haikang.people", ignoreInvalidFields = true)
 public class HaiKangPeopleDeviceConfigs {
     private Set<HaiKangPeopleDeviceConfig> set;
-    public static Set<HaiKangPeopleDeviceConfig> staticSet;
+    public static final Map<String, HaiKangPeopleDeviceConfig> STATIC_MAP = new ConcurrentHashMap<>();
 
     @PostConstruct
     public void init() {
@@ -26,11 +28,23 @@ public class HaiKangPeopleDeviceConfigs {
         } else {
             set = new CopyOnWriteArraySet<>(set);
         }
-        staticSet = set;
+        for (HaiKangPeopleDeviceConfig config : set) {
+            STATIC_MAP.put(config.getIp() + config.getPort(), config);
+        }
+    }
+
+    public static void add(HaiKangPeopleDeviceConfig config) {
+        Objects.requireNonNull(config);
+        STATIC_MAP.put(config.getIp() + config.getPort(), config);
+    }
+
+    public static void remove(HaiKangPeopleDeviceConfig config) {
+        Objects.requireNonNull(config);
+        STATIC_MAP.remove(config.getIp() + config.getPort());
     }
 
     public static HaiKangPeopleDeviceConfig get(int userId) {
-        for (HaiKangPeopleDeviceConfig deviceConfig : staticSet) {
+        for (HaiKangPeopleDeviceConfig deviceConfig : STATIC_MAP.values()) {
             if (Objects.equals(deviceConfig.getUserId(), userId)) {
                 return deviceConfig;
             }
@@ -39,11 +53,6 @@ public class HaiKangPeopleDeviceConfigs {
     }
 
     public static HaiKangPeopleDeviceConfig get(String ip, Integer port) {
-        for (HaiKangPeopleDeviceConfig config : staticSet) {
-            if (config.getIp().equals(ip) && config.getPort().equals(port)) {
-                return config;
-            }
-        }
-        return null;
+        return STATIC_MAP.get(ip + port);
     }
 }

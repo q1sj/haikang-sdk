@@ -90,18 +90,31 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
             throw new DeviceException(ip + ":" + port + "不存在");
         }
         // 撤防
-        boolean closeArmed = Module.closeArmed(config.getArmedHandle());
-        if (closeArmed) {
-            log.info("{}:{} 撤防成功", ip, port);
+        Integer armedHandle = config.getArmedHandle();
+        if (armedHandle == null) {
+            log.warn("{}:{}已撤防", ip, port);
         } else {
-            throw new DeviceException(ip + ":" + port + "撤防失败");
+            // 撤防
+            boolean closeArmed = Module.closeArmed(armedHandle);
+            if (closeArmed) {
+                log.info("{}:{} 撤防成功", ip, port);
+                config.setArmedHandle(null);
+            } else {
+                throw new DeviceException(ip + ":" + port + "撤防失败");
+            }
         }
         // 登出
-        boolean logout = Module.logout(config.getUserId());
-        if (logout) {
-            log.info("{}:{} 登出成功", ip, port);
+        Integer userId = config.getUserId();
+        if (userId == null || userId == Module.REGISTER_FAIL_USER_ID) {
+            log.warn("{}:{} 已登出", ip, port);
         } else {
-            throw new DeviceException(ip + ":" + port + "登出失败");
+            boolean logout = Module.logout(userId);
+            if (logout) {
+                log.info("{}:{} 登出成功", ip, port);
+                config.setUserId(null);
+            } else {
+                throw new DeviceException(ip + ":" + port + "登出失败");
+            }
         }
         HaiKangPeopleDeviceConfigs.remove(config);
     }

@@ -6,7 +6,7 @@
 
     <groupId>com.xsy</groupId>
     <artifactId>haikang-sdk</artifactId>
-    <version>2.1.1-releases</version>
+    <version>2.1.2-SNAPSHOT</version>
     <url>https://gitee.com/Q1sj/haikang-sdk</url>
     <description>
         海康sdk java二次封装
@@ -97,11 +97,16 @@
         </plugins>
     </build>
     <distributionManagement>
-        <repository>
-            <!-- 需要和 maven中的 id一致-->
+        <!--<repository>
+            &lt;!&ndash; 需要和 maven中的 id一致&ndash;&gt;
             <id>nexus-releases</id>
             <name>nexus-releases</name>
             <url>http://192.168.2.6:8081/repository/maven-releases/</url>
+        </repository>-->
+        <repository>
+            <id>nexus-releases</id>
+            <name>nexus-snapshots</name>
+            <url>http://192.168.2.6:8081/repository/maven-snapshots/</url>
         </repository>
     </distributionManagement>
     <repositories>

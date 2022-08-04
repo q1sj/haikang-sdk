@@ -1,23 +1,26 @@
 package com.xsy.device.haikang.config;
 
 import lombok.Data;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArraySet;
 
 /**
  * @author Q1sj
  */
-@Data
+@Setter
 @Component
 @ConfigurationProperties(prefix = "device-configs.haikang.car", ignoreInvalidFields = true)
 public class HaiKangCarDeviceConfigs {
     private Set<HaiKangCarDeviceConfig> set;
-    public static Set<HaiKangCarDeviceConfig> staticSet;
+    public static final Map<String, HaiKangCarDeviceConfig> STATIC_MAP = new ConcurrentHashMap<>();
 
     @PostConstruct
     public void init() {
@@ -26,11 +29,23 @@ public class HaiKangCarDeviceConfigs {
         } else {
             set = new CopyOnWriteArraySet<>(set);
         }
-        staticSet = set;
+        for (HaiKangCarDeviceConfig config : set) {
+            STATIC_MAP.put(config.getIp() + config.getPort(), config);
+        }
+    }
+
+    public static void add(HaiKangCarDeviceConfig config) {
+        Objects.requireNonNull(config);
+        STATIC_MAP.put(config.getIp() + config.getPort(), config);
+    }
+
+    public static void remove(HaiKangCarDeviceConfig config) {
+        Objects.requireNonNull(config);
+        STATIC_MAP.remove(config.getIp() + config.getPort());
     }
 
     public static HaiKangCarDeviceConfig get(int userId) {
-        for (HaiKangCarDeviceConfig deviceConfig : staticSet) {
+        for (HaiKangCarDeviceConfig deviceConfig : STATIC_MAP.values()) {
             if (Objects.equals(deviceConfig.getUserId(), userId)) {
                 return deviceConfig;
             }
@@ -39,11 +54,6 @@ public class HaiKangCarDeviceConfigs {
     }
 
     public static HaiKangCarDeviceConfig get(String ip, Integer port) {
-        for (HaiKangCarDeviceConfig config : staticSet) {
-            if (config.getIp().equals(ip) && config.getPort().equals(port)) {
-                return config;
-            }
-        }
-        return null;
+        return STATIC_MAP.get(ip + port);
     }
 }

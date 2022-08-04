@@ -30,8 +30,8 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
 
     public static Set<BaseDeviceConfig> getConfigs() {
         HashSet<BaseDeviceConfig> configs = new HashSet<>();
-        configs.addAll(HaiKangPeopleDeviceConfigs.staticSet);
-        configs.addAll(HaiKangCarDeviceConfigs.staticSet);
+        configs.addAll(HaiKangPeopleDeviceConfigs.STATIC_MAP.values());
+        configs.addAll(HaiKangCarDeviceConfigs.STATIC_MAP.values());
         return configs;
     }
 

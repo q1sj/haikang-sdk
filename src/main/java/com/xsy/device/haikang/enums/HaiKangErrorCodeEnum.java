@@ -155,7 +155,7 @@ public enum HaiKangErrorCodeEnum {
     NET_DVR_N_PLUS_ONE_MODE(822, "设备当前处于 N+1 模式，不支持设置云存储"),
     NET_DVR_CLOUD_STORAGE_OPENED(823, "云存储模式已开启"),
     NET_DVR_CHECK_PASSWORD_MISTAKE_ERROR(834, "校验密码错误NET_DVR_LOAD_HCPLAYBACK_SDK_ERROR 110 回放组件加载失败"),
-    UNKNOWN(-1, "未知异常 请查阅官方文档");
+    UNKNOWN(-1, "未收入的异常 请查阅海康sdk官方文档");
     public final int code;
     public final String desc;
     private static Map<Integer, HaiKangErrorCodeEnum> cache = new HashMap<>();
