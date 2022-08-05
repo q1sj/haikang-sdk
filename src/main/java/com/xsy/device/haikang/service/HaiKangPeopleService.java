@@ -48,6 +48,7 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
 
     @Override
     public void login(HaiKangPeopleDeviceConfig config) throws DeviceException {
+        log.info("海康客流登录:{}",config);
         if (DeviceTypeEnum.people != config.getType()) {
             throw new DeviceException("设备类型不匹配");
         }
@@ -57,7 +58,6 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
             log.warn("{}:{} 已登录,重新登陆", config.getIp(), config.getPort());
             logout(config);
         }
-        log.debug("login:{}", config);
         HaiKangPeopleDeviceConfigs.add(config);
         // 注册
         String ip = config.getIp();
@@ -83,6 +83,7 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
 
     @Override
     public void logout(HaiKangPeopleDeviceConfig config) throws DeviceException {
+        log.info("海康客流登出:{}", config);
         String ip = config.getIp();
         Integer port = config.getPort();
         config = HaiKangPeopleDeviceConfigs.get(ip, port);
@@ -90,32 +91,11 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
             throw new DeviceException(ip + ":" + port + "不存在");
         }
         // 撤防
-        Integer armedHandle = config.getArmedHandle();
-        if (armedHandle == null) {
-            log.warn("{}:{}已撤防", ip, port);
-        } else {
-            // 撤防
-            boolean closeArmed = Module.closeArmed(armedHandle);
-            if (closeArmed) {
-                log.info("{}:{} 撤防成功", ip, port);
-                config.setArmedHandle(null);
-            } else {
-                throw new DeviceException(ip + ":" + port + "撤防失败");
-            }
-        }
+        Module.closeArmed(config.getArmedHandle());
+        config.setArmedHandle(null);
         // 登出
-        Integer userId = config.getUserId();
-        if (userId == null || userId == Module.REGISTER_FAIL_USER_ID) {
-            log.warn("{}:{} 已登出", ip, port);
-        } else {
-            boolean logout = Module.logout(userId);
-            if (logout) {
-                log.info("{}:{} 登出成功", ip, port);
-                config.setUserId(null);
-            } else {
-                throw new DeviceException(ip + ":" + port + "登出失败");
-            }
-        }
+        Module.logout(config.getUserId());
+        config.setUserId(null);
         HaiKangPeopleDeviceConfigs.remove(config);
     }
 

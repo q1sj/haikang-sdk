@@ -1,5 +1,7 @@
 package com.xsy.device.haikang.sdk.lib;
 
+import com.xsy.device.config.DeviceException;
+import com.xsy.device.haikang.enums.HaiKangErrorCodeEnum;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -47,9 +49,7 @@ public class Module {
         m_strLoginInfo.write();
         HCNetSDK.NET_DVR_DEVICEINFO_V40 m_strDeviceInfo = new HCNetSDK.NET_DVR_DEVICEINFO_V40();//设备信息
         int lUserID = hCNetSDK.NET_DVR_Login_V40(m_strLoginInfo, m_strDeviceInfo);
-        if (lUserID == REGISTER_FAIL_USER_ID) {
-            log.error("{}:{} 注册失败,错误码:{}", ip, port, hCNetSDK.NET_DVR_GetLastError());
-        } else {
+        if (lUserID != REGISTER_FAIL_USER_ID) {
             log.info("{}:{} 注册成功 userId:{}", ip, port, lUserID);
         }
         return lUserID;
@@ -102,8 +102,7 @@ public class Module {
 
         int lHandle = hCNetSDK.NET_DVR_SetupAlarmChan_V41(lUserID, struAlarmParam);
         if (lHandle < 0) {
-            log.info("NET_DVR_SetupAlarmChan_V41 error:{}", hCNetSDK.NET_DVR_GetLastError());
-            hCNetSDK.NET_DVR_Logout(lUserID);
+//            hCNetSDK.NET_DVR_Logout(lUserID);
 //            hCNetSDK.NET_DVR_Cleanup();
         } else {
             log.info("用户句柄:{} 设置布防成功", lUserID);
@@ -117,11 +116,35 @@ public class Module {
      * @param armedHandle
      * @return
      */
-    public static boolean closeArmed(int armedHandle) {
-        return hCNetSDK.NET_DVR_CloseAlarmChan_V30(armedHandle);
+    public static void closeArmed(Integer armedHandle) {
+        if (armedHandle == null) {
+            log.warn("armedHandle:{}已撤防", armedHandle);
+        } else {
+            // 撤防
+            boolean closeArmed = hCNetSDK.NET_DVR_CloseAlarmChan_V30(armedHandle);
+            if (closeArmed) {
+                log.info("armedHandle:{} 撤防成功", armedHandle);
+            } else {
+                int code = HCNetSDK.INSTANCE.NET_DVR_GetLastError();
+                HaiKangErrorCodeEnum errorCodeEnum = HaiKangErrorCodeEnum.getByCode(code);
+                throw new DeviceException("armedHandle:" + armedHandle + "撤防失败 error:" + code + " " + errorCodeEnum.desc);
+            }
+        }
     }
 
-    public static boolean logout(int userId) {
-        return hCNetSDK.NET_DVR_Logout(userId);
+    public static void logout(Integer userId) {
+        if (userId == null || userId == Module.REGISTER_FAIL_USER_ID) {
+            log.warn("userId:{} 已登出", userId);
+        } else {
+            boolean logout = hCNetSDK.NET_DVR_Logout(userId);
+            if (logout) {
+                log.info("userId:{} 登出成功", userId);
+            } else {
+                int code = HCNetSDK.INSTANCE.NET_DVR_GetLastError();
+                HaiKangErrorCodeEnum errorCodeEnum = HaiKangErrorCodeEnum.getByCode(code);
+                // error:47 用户不存在注册的用户 ID 已注销或不可用
+                log.warn("登出失败 userId:{} code:{} {}", userId, code, errorCodeEnum.desc);
+            }
+        }
     }
 }

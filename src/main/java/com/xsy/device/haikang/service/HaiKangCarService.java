@@ -51,6 +51,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
 
     @Override
     public void login(HaiKangCarDeviceConfig config) throws DeviceException {
+        log.info("海康卡口登录:{}", config);
         if (DeviceTypeEnum.car != config.getType()) {
             throw new DeviceException("设备类型不匹配");
         }
@@ -60,7 +61,6 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
             log.warn("{}:{} 已登录,重新登陆", config.getIp(), config.getPort());
             logout(config);
         }
-        log.debug("login:{}", config);
         HaiKangCarDeviceConfigs.add(config);
         // 注册
         String ip = config.getIp();
@@ -86,38 +86,19 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
 
     @Override
     public void logout(HaiKangCarDeviceConfig config) throws DeviceException {
+        log.info("海康卡口登出:{}", config);
         String ip = config.getIp();
         Integer port = config.getPort();
         config = HaiKangCarDeviceConfigs.get(ip, port);
         if (config == null) {
             throw new DeviceException(ip + ":" + port + "不存在");
         }
-        Integer armedHandle = config.getArmedHandle();
-        if (armedHandle == null) {
-            log.warn("{}:{}已撤防", ip, port);
-        } else {
-            // 撤防
-            boolean closeArmed = Module.closeArmed(armedHandle);
-            if (closeArmed) {
-                log.info("{}:{} 撤防成功", ip, port);
-                config.setArmedHandle(null);
-            } else {
-                throw new DeviceException(ip + ":" + port + "撤防失败");
-            }
-        }
+        // 撤防
+        Module.closeArmed(config.getArmedHandle());
+        config.setArmedHandle(null);
         // 登出
-        Integer userId = config.getUserId();
-        if (userId == null || userId == Module.REGISTER_FAIL_USER_ID) {
-            log.warn("{}:{} 已登出", ip, port);
-        } else {
-            boolean logout = Module.logout(userId);
-            if (logout) {
-                log.info("{}:{} 登出成功", ip, port);
-                config.setUserId(null);
-            } else {
-                throw new DeviceException(ip + ":" + port + "登出失败");
-            }
-        }
+        Module.logout(config.getUserId());
+        config.setUserId(null);
         HaiKangCarDeviceConfigs.remove(config);
     }
 
