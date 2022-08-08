@@ -38,12 +38,19 @@ public class ExceptionCallback implements HCNetSDK.FExceptionCallBack {
     @Override
     public void invoke(int dwType, int lUserID, int lHandle, Pointer pUser) {
         ExceptionEnum exceptionEnum = exceptionCodeMap.get(dwType);
+        BaseDeviceConfig deviceConfig = HaiKangServiceContext.getDeviceConfig(lUserID);
+        String ip = "";
+        Integer port = null;
+        if (deviceConfig != null) {
+            ip = deviceConfig.getIp();
+            port = deviceConfig.getPort();
+        }
+
         if (exceptionEnum == null) {
-            log.error("未知的异常回调 dwType: 0x{} lUserID : {} lHandle : {} pUser : {}", Integer.toHexString(dwType), lUserID, lHandle, pUser);
+            log.error("未知的异常回调 {}:{} dwType: 0x{} lUserID : {} lHandle : {} pUser : {}", ip, port, Integer.toHexString(dwType), lUserID, lHandle, pUser);
             return;
         }
-        log.error("异常回调 {} lUserID : {} lHandle : {} pUser : {}", exceptionEnum.msg, lUserID, lHandle, pUser);
-        BaseDeviceConfig deviceConfig = HaiKangServiceContext.getDeviceConfig(lUserID);
+        log.error("异常回调 {} {}:{} lUserID : {} lHandle : {} pUser : {}", exceptionEnum.msg, ip, port, lUserID, lHandle, pUser);
         switch (exceptionEnum) {
             case EXCEPTION_EXCHANGE:
             case EXCEPTION_ALARMRECONNECT:
