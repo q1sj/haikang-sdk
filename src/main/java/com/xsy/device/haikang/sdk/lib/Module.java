@@ -102,8 +102,9 @@ public class Module {
 
         int lHandle = hCNetSDK.NET_DVR_SetupAlarmChan_V41(lUserID, struAlarmParam);
         if (lHandle < 0) {
-//            hCNetSDK.NET_DVR_Logout(lUserID);
-//            hCNetSDK.NET_DVR_Cleanup();
+            int code = HCNetSDK.INSTANCE.NET_DVR_GetLastError();
+            HaiKangErrorCodeEnum errorCodeEnum = HaiKangErrorCodeEnum.getByCode(code);
+            throw new DeviceException("用户句柄:" + lUserID + "布防失败 error:" + code + " " + errorCodeEnum.desc);
         } else {
             log.info("用户句柄:{} 设置布防成功", lUserID);
         }
@@ -118,32 +119,32 @@ public class Module {
      */
     public static void closeArmed(Integer armedHandle) {
         if (armedHandle == null) {
-            log.warn("armedHandle:{}已撤防", armedHandle);
+            log.warn("布防句柄:{}已撤防", armedHandle);
         } else {
             // 撤防
             boolean closeArmed = hCNetSDK.NET_DVR_CloseAlarmChan_V30(armedHandle);
             if (closeArmed) {
-                log.info("armedHandle:{} 撤防成功", armedHandle);
+                log.info("布防句柄:{} 撤防成功", armedHandle);
             } else {
                 int code = HCNetSDK.INSTANCE.NET_DVR_GetLastError();
                 HaiKangErrorCodeEnum errorCodeEnum = HaiKangErrorCodeEnum.getByCode(code);
-                throw new DeviceException("armedHandle:" + armedHandle + "撤防失败 error:" + code + " " + errorCodeEnum.desc);
+                throw new DeviceException("布防句柄:" + armedHandle + "撤防失败 error:" + code + " " + errorCodeEnum.desc);
             }
         }
     }
 
     public static void logout(Integer userId) {
         if (userId == null || userId == Module.REGISTER_FAIL_USER_ID) {
-            log.warn("userId:{} 已登出", userId);
+            log.warn("用户句柄:{} 已登出", userId);
         } else {
             boolean logout = hCNetSDK.NET_DVR_Logout(userId);
             if (logout) {
-                log.info("userId:{} 登出成功", userId);
+                log.info("用户句柄:{} 登出成功", userId);
             } else {
                 int code = HCNetSDK.INSTANCE.NET_DVR_GetLastError();
                 HaiKangErrorCodeEnum errorCodeEnum = HaiKangErrorCodeEnum.getByCode(code);
                 // error:47 用户不存在注册的用户 ID 已注销或不可用
-                log.warn("登出失败 userId:{} code:{} {}", userId, code, errorCodeEnum.desc);
+                log.warn("登出失败 用户句柄:{} code:{} {}", userId, code, errorCodeEnum.desc);
             }
         }
     }

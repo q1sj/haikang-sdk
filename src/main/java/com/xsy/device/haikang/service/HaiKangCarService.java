@@ -74,13 +74,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         }
         // 布防
         int armedHandle = Module.setArmed(userId);
-        if (armedHandle >= 0) {
-            config.setArmedHandle(armedHandle);
-        } else {
-            int code = HCNetSDK.INSTANCE.NET_DVR_GetLastError();
-            HaiKangErrorCodeEnum errorCodeEnum = HaiKangErrorCodeEnum.getByCode(code);
-            throw new DeviceException(ip + ":" + port + "布防失败 error:" + code + " " + errorCodeEnum.desc);
-        }
+        config.setArmedHandle(armedHandle);
         config.setOnline(true);
     }
 
