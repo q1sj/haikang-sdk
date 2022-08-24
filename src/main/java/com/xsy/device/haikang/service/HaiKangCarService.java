@@ -85,7 +85,8 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         Integer port = config.getPort();
         config = HaiKangCarDeviceConfigs.get(ip, port);
         if (config == null) {
-            throw new DeviceException(ip + ":" + port + "不存在");
+            log.warn("登出时:{}:{}配置不存在", ip, port);
+            return;
         }
         // 撤防
         Module.closeArmed(config.getArmedHandle());

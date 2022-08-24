@@ -48,7 +48,7 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
 
     @Override
     public void login(HaiKangPeopleDeviceConfig config) throws DeviceException {
-        log.info("海康客流登录:{}",config);
+        log.info("海康客流登录:{}", config);
         if (DeviceTypeEnum.people != config.getType()) {
             throw new DeviceException("设备类型不匹配");
         }
@@ -88,7 +88,8 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
         Integer port = config.getPort();
         config = HaiKangPeopleDeviceConfigs.get(ip, port);
         if (config == null) {
-            throw new DeviceException(ip + ":" + port + "不存在");
+            log.warn("登出时:{}:{}配置不存在", ip, port);
+            return;
         }
         // 撤防
         Module.closeArmed(config.getArmedHandle());
