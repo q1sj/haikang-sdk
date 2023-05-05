@@ -1,6 +1,5 @@
 package com.xsy.device.haikang.config;
 
-import lombok.Data;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
@@ -21,6 +20,10 @@ import java.util.concurrent.CopyOnWriteArraySet;
 public class HaiKangCarDeviceConfigs {
     private Set<HaiKangCarDeviceConfig> set;
     public static final Map<String, HaiKangCarDeviceConfig> STATIC_MAP = new ConcurrentHashMap<>();
+
+    public Set<HaiKangCarDeviceConfig> getSet() {
+        return set;
+    }
 
     @PostConstruct
     public void init() {

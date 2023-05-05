@@ -2,7 +2,6 @@ package com.xsy.device.haikang.sdk;
 
 import com.sun.jna.Native;
 import com.xsy.device.config.DeviceException;
-import com.xsy.device.haikang.Application;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import lombok.extern.slf4j.Slf4j;
 
@@ -139,7 +138,7 @@ public class LibLoadUtils {
     }
 
     public static File copyLib(String fileName, String sourcePath) throws IOException {
-        InputStream in = Application.class.getResourceAsStream(sourcePath);
+        InputStream in = LibLoadUtils.class.getResourceAsStream(sourcePath);
         byte[] buffer = new byte[1024];
         File temp = new File(fileName);
         // 文件已存在 不用拷贝

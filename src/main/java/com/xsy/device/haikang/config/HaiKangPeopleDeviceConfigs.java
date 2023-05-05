@@ -33,6 +33,10 @@ public class HaiKangPeopleDeviceConfigs {
         }
     }
 
+    public Set<HaiKangPeopleDeviceConfig> getSet() {
+        return set;
+    }
+
     public static void add(HaiKangPeopleDeviceConfig config) {
         Objects.requireNonNull(config);
         STATIC_MAP.put(config.getIp() + config.getPort(), config);

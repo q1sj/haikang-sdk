@@ -23,8 +23,6 @@ import java.util.Set;
 @Component
 public class HaiKangInitCommandLine implements CommandLineRunner {
     private final HaiKangServiceContext haiKangServiceContext;
-    @Value("${spring.profiles.active}")
-    private String env;
 
     public HaiKangInitCommandLine(@Autowired(required = false) HaiKangPeopleService haiKangPeopleService,
                                   @Autowired(required = false) HaiKangCarService haiKangCarService) {

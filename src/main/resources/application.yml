@@ -1,6 +1,0 @@
-version: @project.version@-@timestamp@
-spring:
-  profiles:
-    active: dev
-server:
-  port: 37821
