@@ -166,6 +166,14 @@ public enum HaiKangErrorCodeEnum {
         }
     }
 
+    @Override
+    public String toString() {
+        return "HaiKangErrorCodeEnum{" +
+                "code=" + code +
+                ", desc='" + desc + '\'' +
+                '}';
+    }
+
     public static HaiKangErrorCodeEnum getByCode(int code) {
         return cache.getOrDefault(code, UNKNOWN);
     }
