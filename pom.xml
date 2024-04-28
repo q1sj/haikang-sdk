@@ -83,22 +83,16 @@
         </plugins>
     </build>
     <distributionManagement>
-        <!--<repository>
-            &lt;!&ndash; 需要和 maven中的 id一致&ndash;&gt;
-            <id>nexus-releases</id>
-            <name>nexus-releases</name>
-            <url>http://192.168.2.6:8081/repository/maven-releases/</url>
-        </repository>-->
         <repository>
             <id>nexus-releases</id>
             <name>nexus-snapshots</name>
-            <url>http://192.168.2.6:8081/repository/maven-snapshots/</url>
+            <url>http://192.168.2.250:8081/repository/maven-snapshots/</url>
         </repository>
     </distributionManagement>
     <repositories>
         <repository>
             <id>nexus</id>
-            <url>http://192.168.2.6:8081/repository/maven-public/</url>
+            <url>http://192.168.2.250:8081/repository/maven-public/</url>
             <releases>
                 <enabled>true</enabled>
             </releases>

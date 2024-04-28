@@ -24,10 +24,6 @@ maven增加依赖
     <version>2.1-releases</version>
 </dependency>
 ```
-spring boot启动类增加注解  
-```text
-@ComponentScan(basePackages = {"com.xsy"})
-```
 ### 卡口
 继承com.xsy.device.haikang.service.HaiKangCarService  
 实现抽象方法:handle方法(例如:推送省级平台,路公司平台),savePic方法(例如:保存到本地,上传FastDFS)  

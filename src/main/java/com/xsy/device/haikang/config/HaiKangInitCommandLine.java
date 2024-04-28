@@ -2,9 +2,11 @@ package com.xsy.device.haikang.config;
 
 import com.xsy.device.config.BaseDeviceConfig;
 import com.xsy.device.haikang.sdk.callback.ExceptionCallback;
+import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import com.xsy.device.haikang.sdk.lib.Module;
 import com.xsy.device.haikang.service.*;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
@@ -21,7 +23,7 @@ import java.util.Set;
 @Slf4j
 @Order(Ordered.LOWEST_PRECEDENCE - 2)
 @Component
-public class HaiKangInitCommandLine implements CommandLineRunner {
+public class HaiKangInitCommandLine implements CommandLineRunner, DisposableBean {
     private final HaiKangServiceContext haiKangServiceContext;
 
     public HaiKangInitCommandLine(@Autowired(required = false) HaiKangPeopleService haiKangPeopleService,
@@ -50,5 +52,18 @@ public class HaiKangInitCommandLine implements CommandLineRunner {
             }
         }
         log.info("海康sdk初始化 end... 耗时:{}ms", System.currentTimeMillis() - start);
+    }
+
+    @Override
+    public void destroy() throws Exception {
+        Set<BaseDeviceConfig> configs = HaiKangServiceContext.getConfigs();
+        for (BaseDeviceConfig config : configs) {
+            try {
+                haiKangServiceContext.logout(config);
+            } catch (Exception e) {
+                log.warn("登出失败:{}", config, e);
+            }
+        }
+        HCNetSDK.INSTANCE.NET_DVR_Cleanup();
     }
 }
