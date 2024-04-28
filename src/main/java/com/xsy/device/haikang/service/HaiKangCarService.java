@@ -9,7 +9,9 @@ import com.xsy.device.haikang.config.HaiKangCarDeviceConfig;
 import com.xsy.device.haikang.enums.*;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import com.xsy.device.haikang.sdk.lib.Module;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.UnsupportedEncodingException;
@@ -157,6 +159,12 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
 
             String pic = this.savePic(haiKangCarDeviceConfig, carInfo, picBytes);
             carInfo.setPic(pic);
+            // 车牌在图片中的位置
+            HCNetSDK.NET_VCA_RECT struPlateRecgRect = msg.struPicInfo[0].struPlateRecgRect;
+            if (struPlateRecgRect != null) {
+                LicensePlatePosition licensePlatePosition = new LicensePlatePosition((int) struPlateRecgRect.fX, (int) struPlateRecgRect.fY, (int) struPlateRecgRect.fWidth, (int) struPlateRecgRect.fHeight);
+                carInfo.setLicensePlatePosition(licensePlatePosition);
+            }
         }
         this.handle(haiKangCarDeviceConfig, carInfo);
         return true;
@@ -193,5 +201,31 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
          * {@link HaiKangCarService#savePic(HaiKangCarDeviceConfig, CarInfo, byte[])}方法的返回值
          */
         private String pic;
+        /**
+         * 车牌在图片中的位置
+         */
+        private LicensePlatePosition licensePlatePosition;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    protected static class LicensePlatePosition {
+        /**
+         * 边界框左上角点的 X 轴坐标
+         */
+        private Integer x;
+        /**
+         * 边界框左上角点的 Y 轴坐标
+         */
+        private Integer y;
+        /**
+         * 边界框的宽度
+         */
+        private Integer width;
+        /**
+         * 边界框的高度
+         */
+        private Integer height;
     }
 }
