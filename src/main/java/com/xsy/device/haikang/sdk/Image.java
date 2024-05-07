@@ -6,8 +6,9 @@ import javax.imageio.ImageWriteParam;
 import javax.imageio.ImageWriter;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.*;
-import java.util.Date;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.Iterator;
 
 /**
@@ -29,6 +30,14 @@ public class Image {
 
 	private Image(BufferedImage image) {
 		this.image = image;
+	}
+
+	public int getWidth() {
+		return this.image.getWidth();
+	}
+
+	public int getHeight() {
+		return this.image.getHeight();
 	}
 
 	public Image screenshot(int x, int y, int width, int height) {

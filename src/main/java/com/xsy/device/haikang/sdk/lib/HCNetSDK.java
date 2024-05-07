@@ -4835,7 +4835,7 @@ DVR实现巡航数据结构
     public static class NET_ITS_PICTURE_INFO extends SdkStructure
     {
         public int dwDataLen;
-        public byte byType;
+        public byte byType; // 数据类型，0-车牌图、1- 场景图、2- 合成图、3- 特写图
         public byte byDataType;
         public byte byCloseUpType;
         public byte byPicRecogMode;

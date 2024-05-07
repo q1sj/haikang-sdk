@@ -46,6 +46,16 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
      */
     public abstract String savePic(HaiKangCarDeviceConfig config, CarInfo carInfo, byte[] picBytes);
 
+    /**
+     * 保存车牌小图
+     *
+     * @param config
+     * @param carInfo
+     * @param picBytes
+     * @return
+     */
+    public abstract String saveLicensePlatePic(HaiKangCarDeviceConfig config, CarInfo carInfo, byte[] picBytes);
+
     @Override
     public Class<HaiKangCarDeviceConfig> getConfigClass() {
         return HaiKangCarDeviceConfig.class;
@@ -150,24 +160,45 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
             log.error(e.getMessage(), e);
         }
         // 图片
-        if (msg.dwPicNum > 0 && msg.struPicInfo[0].dwDataLen > 0) {
-            long offset = 0;
-            ByteBuffer buffers = msg.struPicInfo[0].pBuffer.getByteBuffer(offset, msg.struPicInfo[0].dwDataLen);
-            byte[] picBytes = new byte[msg.struPicInfo[0].dwDataLen];
-            buffers.rewind();
-            buffers.get(picBytes);
-
-            String pic = this.savePic(haiKangCarDeviceConfig, carInfo, picBytes);
-            carInfo.setPic(pic);
-            // 车牌在图片中的位置
-            HCNetSDK.NET_VCA_RECT struPlateRecgRect = msg.struPicInfo[0].struPlateRecgRect;
-            if (struPlateRecgRect != null) {
-                LicensePlatePosition licensePlatePosition = new LicensePlatePosition((int) struPlateRecgRect.fX, (int) struPlateRecgRect.fY, (int) struPlateRecgRect.fWidth, (int) struPlateRecgRect.fHeight);
-                carInfo.setLicensePlatePosition(licensePlatePosition);
+        if (msg.dwPicNum > 0) {
+            log.info("{} picNum:{}", carInfo.getCarNo(), msg.dwPicNum);
+            for (HCNetSDK.NET_ITS_PICTURE_INFO picInfo : msg.struPicInfo) {
+                if (picInfo == null || picInfo.dwDataLen <= 0 || picInfo.pBuffer == null) {
+                    continue;
+                }
+                // 场景图
+                if (picInfo.byType == 1 && carInfo.getPic() == null) {
+                    byte[] picBytes = getPicBytes(picInfo);
+                    // 车牌在图片中的位置
+                    HCNetSDK.NET_VCA_RECT struPlateRecgRect = msg.struPicInfo[0].struPlateRecgRect;
+                    if (struPlateRecgRect != null) {
+                        LicensePlatePosition licensePlatePosition = new LicensePlatePosition((int) struPlateRecgRect.fX, (int) struPlateRecgRect.fY,
+                                (int) struPlateRecgRect.fWidth, (int) struPlateRecgRect.fHeight);
+                        carInfo.setLicensePlatePosition(licensePlatePosition);
+                    }
+                    String pic = this.savePic(haiKangCarDeviceConfig, carInfo, picBytes);
+                    carInfo.setPic(pic);
+                    continue;
+                }
+                // 车牌小图
+                if (picInfo.byType == 0 && carInfo.getLicensePlatePic() == null) {
+                    byte[] picBytes = getPicBytes(picInfo);
+                    String pic = this.saveLicensePlatePic(haiKangCarDeviceConfig, carInfo, picBytes);
+                    carInfo.setLicensePlatePic(pic);
+                }
             }
         }
         this.handle(haiKangCarDeviceConfig, carInfo);
         return true;
+    }
+
+    private static byte[] getPicBytes(HCNetSDK.NET_ITS_PICTURE_INFO picInfo) {
+        long offset = 0;
+        ByteBuffer buffers = picInfo.pBuffer.getByteBuffer(offset, picInfo.dwDataLen);
+        byte[] picBytes = new byte[picInfo.dwDataLen];
+        buffers.rewind();
+        buffers.get(picBytes);
+        return picBytes;
     }
 
     @Data
@@ -205,6 +236,11 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
          * 车牌在图片中的位置
          */
         private LicensePlatePosition licensePlatePosition;
+        /**
+         * 车牌小图
+         * {@link HaiKangCarService#saveLicensePlatePic(HaiKangCarDeviceConfig, CarInfo, byte[])}方法返回值}
+         */
+        private String licensePlatePic;
     }
 
     @Data

@@ -51,6 +51,12 @@ public class SimpleHaiKangCarServiceImpl extends HaiKangCarService {
         }
     }
 
+    @Override
+    public String saveLicensePlatePic(HaiKangCarDeviceConfig config, CarInfo carInfo, byte[] picBytes) {
+        // 参考savePic方法
+        return null;
+    }
+
     public void clearYesterdayPic() {
         Date yesterday = DateUtils.addDays(new Date(), -1);
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
