@@ -6,7 +6,7 @@
 
     <groupId>com.xsy</groupId>
     <artifactId>haikang-sdk</artifactId>
-    <version>2.3.0-SNAPSHOT</version>
+    <version>2.3.1-SNAPSHOT</version>
     <description>
         海康sdk java二次封装
         海康sdk为c语言开发,java需要使用jna调用,非常复杂,本项目对sdk做了一次封装,简化操作
