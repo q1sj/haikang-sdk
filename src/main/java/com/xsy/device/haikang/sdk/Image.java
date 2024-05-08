@@ -40,6 +40,16 @@ public class Image {
 		return this.image.getHeight();
 	}
 
+	public Image resize(int width, int height) {
+		BufferedImage resizedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+		// 对原始图片进行缩放
+		Graphics2D g2d = resizedImage.createGraphics();
+		java.awt.Image scaledImage = image.getScaledInstance(width, height, java.awt.Image.SCALE_SMOOTH);
+		g2d.drawImage(scaledImage, 0, 0, null);
+		g2d.dispose();
+		return new Image(resizedImage);
+	}
+
 	public Image screenshot(int x, int y, int width, int height) {
 		// 创建一个新的缓冲图像，用于存储截取的部分
 		BufferedImage croppedImage = new BufferedImage(width, height, image.getType());
