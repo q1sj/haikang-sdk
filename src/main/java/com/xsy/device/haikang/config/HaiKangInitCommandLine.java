@@ -4,16 +4,17 @@ import com.xsy.device.config.BaseDeviceConfig;
 import com.xsy.device.haikang.sdk.callback.ExceptionCallback;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import com.xsy.device.haikang.sdk.lib.Module;
-import com.xsy.device.haikang.service.*;
+import com.xsy.device.haikang.service.HaiKangCarService;
+import com.xsy.device.haikang.service.HaiKangPeopleService;
+import com.xsy.device.haikang.service.HaiKangServiceContext;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.PostConstruct;
 import java.util.Set;
 
 /**
@@ -23,7 +24,7 @@ import java.util.Set;
 @Slf4j
 @Order(Ordered.LOWEST_PRECEDENCE - 2)
 @Component
-public class HaiKangInitCommandLine implements CommandLineRunner, DisposableBean {
+public class HaiKangInitCommandLine implements DisposableBean {
     private final HaiKangServiceContext haiKangServiceContext;
 
     public HaiKangInitCommandLine(@Autowired(required = false) HaiKangPeopleService haiKangPeopleService,
@@ -31,8 +32,8 @@ public class HaiKangInitCommandLine implements CommandLineRunner, DisposableBean
         this.haiKangServiceContext = new HaiKangServiceContext(haiKangPeopleService, haiKangCarService);
     }
 
-    @Override
-    public void run(String... args) throws Exception {
+    @PostConstruct
+    public void run() {
         long start = System.currentTimeMillis();
         log.info("海康sdk初始化 start...");
         Module.init();
