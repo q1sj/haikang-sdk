@@ -40,6 +40,13 @@ public class Image {
 		return this.image.getHeight();
 	}
 
+	/**
+	 * 缩放
+	 *
+	 * @param width
+	 * @param height
+	 * @return
+	 */
 	public Image resize(int width, int height) {
 		BufferedImage resizedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 		// 对原始图片进行缩放
@@ -50,6 +57,14 @@ public class Image {
 		return new Image(resizedImage);
 	}
 
+	/**
+	 * 截图
+	 * @param x
+	 * @param y
+	 * @param width
+	 * @param height
+	 * @return
+	 */
 	public Image screenshot(int x, int y, int width, int height) {
 		// 创建一个新的缓冲图像，用于存储截取的部分
 		BufferedImage croppedImage = new BufferedImage(width, height, image.getType());
@@ -61,6 +76,12 @@ public class Image {
 		return new Image(croppedImage);
 	}
 
+	/**
+	 * 叠加图片
+	 * @param overlay
+	 * @param x
+	 * @param y
+	 */
 	public void overlayImage(Image overlay, int x, int y) {
 		// 创建Graphics2D对象，用于绘制叠加图片
 		Graphics2D g2d = image.createGraphics();
@@ -68,6 +89,13 @@ public class Image {
 		g2d.dispose();
 	}
 
+	/**
+	 * 叠加图片
+	 * @param overlayImage
+	 * @param x
+	 * @param y
+	 * @throws IOException
+	 */
 	public void overlayImage(InputStream overlayImage, int x, int y) throws IOException {
 		// 读取叠加图片
 		BufferedImage overlay = ImageIO.read(overlayImage);
@@ -77,10 +105,24 @@ public class Image {
 		g2d.dispose();
 	}
 
+	/**
+	 * 叠加文字
+	 * @param text
+	 * @param x
+	 * @param y
+	 */
 	public void writeText(String text, int x, int y) {
 		writeText(text, DEFAULT_FONT, DEFAULT_FONT_COLOR, x, y);
 	}
 
+	/**
+	 * 叠加文字
+	 * @param text
+	 * @param font
+	 * @param color
+	 * @param x
+	 * @param y
+	 */
 	public void writeText(String text, Font font, Color color, int x, int y) {
 		Graphics2D g2d = image.createGraphics();
 		// 设置字体和颜色
@@ -92,6 +134,11 @@ public class Image {
 		g2d.dispose();
 	}
 
+	/**
+	 * 输出图片
+	 * @param outputStream
+	 * @throws IOException
+	 */
 	public void output(OutputStream outputStream) throws IOException {
 		Iterator<ImageWriter> iter = ImageIO.getImageWritersByFormatName("jpg");
 		if (iter.hasNext()) {

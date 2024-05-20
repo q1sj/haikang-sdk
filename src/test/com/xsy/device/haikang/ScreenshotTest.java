@@ -30,20 +30,30 @@ public class ScreenshotTest {
 	}
 
 	private static void test2() throws IOException {
-		String filename = "D:\\收费站\\叠加\\1.jpg";
+		String filename = "D:\\收费站\\叠加\\4k.jpg";
 		Image background = new Image(new FileInputStream(filename));
+		background = background.resize(1920, 1080);
 		Image licensePlate = new Image(new FileInputStream("D:\\收费站\\叠加\\黑A1Q7331709177101315142848.jpg"));
 		background.overlayImage(licensePlate, background.getWidth() - licensePlate.getWidth(), background.getHeight() - licensePlate.getHeight());
-		int fontX = background.getWidth() - 255;
-		int fontSize = 16;
-		background.writeText("点位IP:222.222.222.222", new Font("黑体", Font.BOLD, fontSize), Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 8);
-		background.writeText("事件类型:危化车", new Font("黑体", Font.BOLD, fontSize), Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 7);
-		background.writeText("位置:车道", new Font("黑体", Font.BOLD, fontSize), Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 6);
-		background.writeText("车牌:浙A88888", new Font("黑体", Font.BOLD, fontSize), Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 5);
-		background.writeText("车牌颜色:蓝色", new Font("黑体", Font.BOLD, fontSize), Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 4);
-		background.writeText("开始时间:2024-05-07 00:00:00", new Font("黑体", Font.BOLD, fontSize), Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 3);
-		background.writeText("结束时间:2024-05-07 00:00:00", new Font("黑体", Font.BOLD, fontSize), Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 2);
-		background.writeText("是否结束:是", new Font("黑体", Font.BOLD, fontSize), Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize);
+		int fontX = background.getWidth() - 500;
+		int fontSize = 32;
+		Font font = new Font("黑体", Font.BOLD, fontSize);
+		background.writeText("点位IP:222.222.222.222", font, Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 8);
+		background.writeText("事件类型:危化车", font, Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 7);
+		background.writeText("位置:车道", font, Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 6);
+		background.writeText("车牌:浙A88888", font, Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 5);
+		background.writeText("车牌颜色:蓝色", font, Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 4);
+		background.writeText("开始时间:2024-05-07 00:00:00", font, Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 3);
+		background.writeText("结束时间:2024-05-07 00:00:00", font, Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize * 2);
+		background.writeText("是否结束:是", font, Color.GREEN, fontX, background.getHeight() - licensePlate.getHeight() - fontSize);
 		background.output(new FileOutputStream(filename + ".output.jpg"));
+	}
+
+	private static void test3() throws IOException {
+		String filename = "D:\\收费站\\叠加\\1.jpg";
+		Image image = new Image(new FileInputStream(filename));
+		image = image.resize(1920, 1080);
+		image.writeText(new Date().toString(), 100, 300);
+		image.output(new FileOutputStream(filename + ".output.jpg"));
 	}
 }
