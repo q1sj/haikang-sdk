@@ -17,6 +17,7 @@ import java.io.InputStream;
 @Slf4j
 public class LibLoadUtils {
     private static final String RESOURCES_LINUX_64_LIBS_PATH_PREFIX = "/linux64";
+    private static final String RESOURCES_LINUX_ARM_64_LIBS_PATH_PREFIX = "/linux-arm64";
     private static final String COPY_TO_LINUX_64_LIBS_PATH_PREFIX = "/usr/lib64";
     private static final String[] LINUX_64_LIBS_PATH = {
             "/HCNetSDK_Log_Switch.xml",
@@ -49,7 +50,33 @@ public class LibLoadUtils {
 
     private static final String RESOURCES_WIN_64_LIBS_PATH_PREFIX = "/win32-x86-64";
     private static final String COPY_TO_WIN_64_LIBS_PATH_PREFIX = System.getProperty("java.io.tmpdir") + "win32-x86-64";
-
+    private static final String[] LINUX_64_ARM_LIBS_PATH = {
+            "/HCNetSDK_Log_Switch.xml",
+            "/libAudioRender.so",
+            "/libcrypto.so",
+            "/libcrypto.so.1.1",
+            "/libHCCore.so",
+            "/libhcnetsdk.so",
+            "/libhpr.so",
+            "/libPlayCtrl.so",
+            "/libssl.so",
+            "/libssl.so.1.1",
+            "/libSuperRender.so",
+            "/libz.so",
+            "/HCNetSDKCom/libanalyzedata.so",
+            "/HCNetSDKCom/libAudioIntercom.so",
+            "/HCNetSDKCom/libHCAlarm.so",
+            "/HCNetSDKCom/libHCCoreDevCfg.so",
+            "/HCNetSDKCom/libHCDisplay.so",
+            "/HCNetSDKCom/libHCGeneralCfgMgr.so",
+            "/HCNetSDKCom/libHCIndustry.so",
+            "/HCNetSDKCom/libHCPlayBack.so",
+            "/HCNetSDKCom/libHCPreview.so",
+            "/HCNetSDKCom/libHCVoiceTalk.so",
+            "/HCNetSDKCom/libiconv.so.2",
+            "/HCNetSDKCom/libStreamTransClient.so",
+            "/HCNetSDKCom/libSystemTransform.so"
+    };
     private static final String[] WIN_64_LIBS_PATH = {
             "/AudioRender.dll",
             "/ClientDemo.exe",
@@ -113,6 +140,8 @@ public class LibLoadUtils {
 
     public static HCNetSDK load() {
         String osName = System.getProperty("os.name").toLowerCase();
+        String osArch = System.getProperty("os.arch");
+        log.info("os.name:{} os.arch:{}", osName, osArch);
         if (osName.startsWith("win")) {
             for (String path : WIN_64_LIBS_PATH) {
                 try {
@@ -125,16 +154,28 @@ public class LibLoadUtils {
             String name = COPY_TO_WIN_64_LIBS_PATH_PREFIX.replace("/", "\\") + "\\HCNetSDK";
             return (HCNetSDK) Native.loadLibrary(name, HCNetSDK.class);
         } else if (osName.startsWith("linux")) {
-            for (String path : LINUX_64_LIBS_PATH) {
-                try {
-                    copyLib(COPY_TO_LINUX_64_LIBS_PATH_PREFIX + path, RESOURCES_LINUX_64_LIBS_PATH_PREFIX + path);
-                } catch (IOException e) {
-                    throw new DeviceException("sdk" + path + "拷贝失败", e);
+            if (osArch.contains("x86_64") || osArch.contains("amd64")) {
+                for (String path : LINUX_64_LIBS_PATH) {
+                    try {
+                        copyLib(COPY_TO_LINUX_64_LIBS_PATH_PREFIX + path, RESOURCES_LINUX_64_LIBS_PATH_PREFIX + path);
+                    } catch (IOException e) {
+                        throw new DeviceException("sdk" + path + "拷贝失败", e);
+                    }
                 }
+            } else if (osArch.contains("aarch64")) {
+                for (String path : LINUX_64_ARM_LIBS_PATH) {
+                    try {
+                        copyLib(COPY_TO_LINUX_64_LIBS_PATH_PREFIX + path, RESOURCES_LINUX_ARM_64_LIBS_PATH_PREFIX + path);
+                    } catch (IOException e) {
+                        throw new DeviceException("sdk" + path + "拷贝失败", e);
+                    }
+                }
+            } else {
+                throw new DeviceException("不支持的操作系统:" + osName + osArch);
             }
             return (HCNetSDK) Native.loadLibrary("hcnetsdk", HCNetSDK.class);
         }
-        throw new DeviceException("不支持的操作系统:" + osName);
+        throw new DeviceException("不支持的操作系统:" + osName + osArch);
     }
 
     public static File copyLib(String fileName, String sourcePath) throws IOException {

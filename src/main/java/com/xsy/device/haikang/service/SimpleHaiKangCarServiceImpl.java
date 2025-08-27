@@ -20,6 +20,7 @@ import java.util.concurrent.TimeUnit;
  */
 @Slf4j
 public class SimpleHaiKangCarServiceImpl extends HaiKangCarService {
+    private final String basePath = System.getProperty("user.dir") + File.separator + "haikang_car" + File.separator;
 
     private final ThreadPoolExecutor threadPool = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS,
             new LinkedBlockingQueue<>(1),
@@ -37,7 +38,7 @@ public class SimpleHaiKangCarServiceImpl extends HaiKangCarService {
         /// 本地存储参考代码
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
         Date now = new Date();
-        String dayPath = "/root/" + sdf.format(now);
+        String dayPath = basePath + sdf.format(now);
         new File(dayPath).mkdirs();
         String imagePath = "/" + now.getTime() + carInfo.getCarNo() + ".jpg";
         log.info("savePic {}{} bytes len:{}", dayPath, imagePath, picBytes.length);
@@ -60,7 +61,7 @@ public class SimpleHaiKangCarServiceImpl extends HaiKangCarService {
     public void clearYesterdayPic() {
         Date yesterday = DateUtils.addDays(new Date(), -1);
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
-        String yesterdayPicDir = "/root/" + sdf.format(yesterday);
+        String yesterdayPicDir = basePath + sdf.format(yesterday);
         File directory = new File(yesterdayPicDir);
         if (directory.exists()) {
             long start = System.currentTimeMillis();

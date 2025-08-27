@@ -202,7 +202,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
     }
 
     @Data
-    protected static class CarInfo {
+    public static class CarInfo {
         /**
          * 车牌号
          */
