@@ -14,9 +14,7 @@ import org.springframework.stereotype.Component;
  * @author Q1sj
  * @date 2023.3.15 11:10
  */
-@Component
 @Configuration
-@EnableConfigurationProperties({HaiKangCarDeviceConfigs.class,HaiKangPeopleDeviceConfigs.class})
 public class HaiKangServiceAutoConfig {
     @Bean
     @ConditionalOnMissingBean(HaiKangCarService.class)
