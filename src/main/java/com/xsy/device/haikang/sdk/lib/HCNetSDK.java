@@ -1,9 +1,6 @@
 package com.xsy.device.haikang.sdk.lib;
 
-import com.sun.jna.Callback;
-import com.sun.jna.Library;
-import com.sun.jna.Pointer;
-import com.sun.jna.Union;
+import com.sun.jna.*;
 import com.sun.jna.ptr.ByteByReference;
 import com.sun.jna.ptr.IntByReference;
 import com.sun.jna.ptr.ShortByReference;
@@ -763,6 +760,7 @@ public interface HCNetSDK extends Library {
     public static final int COMM_VCA_ALARM = 0x4993; //智能检测通用报警
     public static final int COMM_ISAPI_ALARM = 0x6009;//ISAPI协议报警信息
     public static final int COMM_ALARM_TPS_STATISTICS = 0x3082; //TPS统计过车数据上传
+    public static final int COMM_ALARM_TPS_REAL_TIME = 0x3081; //TPS实时过车数据上传
 
     public static final int COMM_ALARMHOST_CID_ALARM          = 0x1127;  //报告报警上传
     public static final int COMM_SENSOR_VALUE_UPLOAD          =   0x1120;  //模拟量数据实时上传
@@ -6762,7 +6760,42 @@ DVR实现巡航数据结构
         public NET_DVR_TPS_STATISTICS_PARAM struTPSStatisticsInfo;// 交通参数统计信息
         public byte[] byRes = new byte[128];      // 保留
     }
-
+    //TPS实时过车数据上传
+    public static class NET_DVR_TPS_REAL_TIME_INFO extends Structure {
+        public int dwSize;          // 结构体大小
+        public int dwChan;//通道号
+        public NET_DVR_TIME_V30 struTime;    //检测时间
+        public NET_DVR_TPS_PARAM struTPSRealTimeInfo;// 交通参数统计信息
+        public Pointer pAddInfoBuffer;
+        /*附加信息标识（即是否有NET_DVR_TPS_ADDINFO结构体）,0-无附加信息, 1-有附加信息。*/
+        public byte byAddInfoFlag;
+        public byte[] byRes1 = new byte[3];      // 保留
+        public int dwDeviceIDEx;   // 设备ID扩展
+        public byte[] byRes = new byte[8];       // 保留
+    }
+    //实时信息
+    public static class NET_DVR_TPS_PARAM extends Structure {
+        public byte byStart;          // 开始码
+        public byte byCMD;         // 命令号，01-进入指令，02-离开指令，03-拥堵状态指令(为03时，只有byLaneState和byQueueLen有效)，04-多线圈状态（为04时，wLoopState和wStateMask有效，表示byLane车道上多个线圈的过车状态）
+        public short wSpaceHeadway;        //车头间距，以米来计算
+        public short wDeviceID;      // 设备ID
+        public short wDataLen;       // 数据长度
+        public byte byLane;         // 对应车道号
+        public byte bySpeed;        // 对应车速（KM/H）
+        public byte byLaneState;     // 车道状态；0-无状态，1-畅通，2-拥挤，3-堵塞
+        public byte byQueueLen;       // 堵塞状态下排队长度（比如50米）
+        public short wLoopState;         //线圈状态，第几位表示几号线圈状态。状态1-到达，0-离开，线圈编号从镜头由近到远依次增大，用户在解析时优先解析车道号，再解析线圈号，单个车道的线圈号是唯一的。
+        public short wStateMask;         //线圈状态掩码，掩码位为1对应wLoopState状态位有效，为0表示无效
+        public int dwDownwardFlow;     //当前车道 从上到下车流量
+        public int dwUpwardFlow;       //当前车道 从下到上车流量
+        public byte byJamLevel;         //拥堵等级，当byLaneState为3时有效，1-轻度，2-中度，3-重度
+        public byte byVehicleDirection; //0-未知，1-由上而下，2-由下而上
+        public byte byJamFlow;          //拥堵新增流量，每新增一辆车就上报一次累计车辆的信息
+        public byte byChannelizationLane;         //渠化车道号（渠化表示，车道数量变化的情况，一般为路口车道的数目）
+        public byte byVehicleType; //车型识别：0- 未知，1- 客车(大型)，2- 货车(大型)，3- 轿车(小型)，4- 非机动车
+        public byte[] byRes1 = new byte[5];        //保留
+        public short wTimeHeadway;        // 车头时距，以秒计算
+    }
     // 交通参数统计信息
     public static class NET_DVR_TPS_STATISTICS_PARAM extends SdkStructure {
         public byte byStart;          // 开始码
@@ -8464,6 +8497,7 @@ DVR实现巡航数据结构
 
     boolean  NET_DVR_SetDVRMessageCallBack_V30(FMSGCallBack fMessageCallBack, Pointer pUser);
     boolean  NET_DVR_SetDVRMessageCallBack_V31(FMSGCallBack_V31 fMessageCallBack, Pointer pUser);
+    boolean  NET_DVR_SetDVRMessageCallBack_V50(int iIndex, FMSGCallBack_V31 fMessageCallBack, Pointer pUser);
 
     boolean  NET_DVR_SetConnectTime(int dwWaitTime, int dwTryTimes);
     boolean  NET_DVR_SetReconnect(int dwInterval, boolean bEnableRecon);

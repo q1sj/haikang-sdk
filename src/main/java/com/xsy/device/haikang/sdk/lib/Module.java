@@ -62,7 +62,7 @@ public class Module {
      * @return
      */
     public static boolean setMessCallback(HCNetSDK.FMSGCallBack_V31 callback) {
-        return hCNetSDK.NET_DVR_SetDVRMessageCallBack_V31(callback, null);
+        return hCNetSDK.NET_DVR_SetDVRMessageCallBack_V50(0,callback, null);
     }
 
     /**
