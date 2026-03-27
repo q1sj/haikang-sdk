@@ -20,12 +20,6 @@ public class HaiKangCarDeviceConfig extends HaiKangBaseDeviceConfig {
      * @see CarDevicePosition#name()
      */
     private String position;
-    /**
-     * 布防句柄
-     * 无需手动设置 调用{@link com.xsy.device.haikang.service.HaiKangCarService#login(HaiKangCarDeviceConfig)}设置
-     */
-    @EqualsAndHashCode.Exclude
-    private Integer armedHandle;
 
     public HaiKangCarDeviceConfig() {
         this.type = DeviceTypeEnum.car;

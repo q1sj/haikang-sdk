@@ -2,14 +2,13 @@ package com.xsy.device.haikang.service;
 
 import com.sun.jna.Pointer;
 import com.xsy.device.config.BaseDeviceConfig;
-import com.xsy.device.haikang.config.HaiKangCarDeviceConfig;
-import com.xsy.device.haikang.config.HaiKangCarDeviceConfigs;
-import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfig;
-import com.xsy.device.haikang.config.HaiKangPeopleDeviceConfigs;
+import com.xsy.device.haikang.config.*;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -22,16 +21,19 @@ import java.util.Set;
 public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
     private final HaiKangPeopleService haiKangPeopleService;
     private final HaiKangCarService haiKangCarService;
+    private final List<HaiKangBaseService> haiKangBaseServices;
 
-    public HaiKangServiceContext(HaiKangPeopleService haiKangPeopleService, HaiKangCarService haiKangCarService) {
+    public HaiKangServiceContext(HaiKangPeopleService haiKangPeopleService, HaiKangCarService haiKangCarService, List<HaiKangBaseService> haiKangBaseServices) {
         this.haiKangPeopleService = haiKangPeopleService != null ? haiKangPeopleService : new SimpleHaiKangPeopleServiceImpl();
         this.haiKangCarService = haiKangCarService != null ? haiKangCarService : new SimpleHaiKangCarServiceImpl();
+        this.haiKangBaseServices = haiKangBaseServices != null ? haiKangBaseServices : Collections.emptyList();
     }
 
     public static Set<BaseDeviceConfig> getConfigs() {
         HashSet<BaseDeviceConfig> configs = new HashSet<>();
         configs.addAll(HaiKangPeopleDeviceConfigs.STATIC_MAP.values());
         configs.addAll(HaiKangCarDeviceConfigs.STATIC_MAP.values());
+        configs.addAll(HaiKangCommonDeviceConfigs.STATIC_MAP.values());
         return configs;
     }
 
@@ -40,7 +42,11 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
         if (peopleDeviceConfig != null) {
             return peopleDeviceConfig;
         }
-        return HaiKangCarDeviceConfigs.get(userId);
+        HaiKangCarDeviceConfig carDeviceConfig = HaiKangCarDeviceConfigs.get(userId);
+        if (carDeviceConfig != null) {
+            return carDeviceConfig;
+        }
+        return HaiKangCommonDeviceConfigs.get(userId);
     }
 
     /**
@@ -51,20 +57,20 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
     public void login(BaseDeviceConfig config) {
         if (config instanceof HaiKangPeopleDeviceConfig) {
             haiKangPeopleService.login((HaiKangPeopleDeviceConfig) config);
-            return;
-        }
-        if (config instanceof HaiKangCarDeviceConfig) {
+        } else if (config instanceof HaiKangCarDeviceConfig) {
             haiKangCarService.login((HaiKangCarDeviceConfig) config);
+        } else if (!haiKangBaseServices.isEmpty()) {
+            haiKangBaseServices.get(0).login((HaiKangBaseDeviceConfig) config);
         }
     }
 
     public void logout(BaseDeviceConfig config) {
         if (config instanceof HaiKangPeopleDeviceConfig) {
             haiKangPeopleService.logout((HaiKangPeopleDeviceConfig) config);
-            return;
-        }
-        if (config instanceof HaiKangCarDeviceConfig) {
+        } else if (config instanceof HaiKangCarDeviceConfig) {
             haiKangCarService.logout((HaiKangCarDeviceConfig) config);
+        } else if (!haiKangBaseServices.isEmpty()){
+            haiKangBaseServices.get(0).logout((HaiKangBaseDeviceConfig) config);
         }
     }
 
@@ -87,6 +93,11 @@ public class HaiKangServiceContext implements HCNetSDK.FMSGCallBack_V31 {
             case HCNetSDK.COMM_ALARM_PDC:
                 return haiKangPeopleService.invoke(lCommand, pAlarmer, pAlarmInfo, dwBufLen, pUser);
             default:
+                for (HaiKangBaseService haiKangBaseService : haiKangBaseServices) {
+                    if (haiKangBaseService.supportedCommands().contains(lCommand)) {
+                        return haiKangBaseService.invoke(lCommand, pAlarmer, pAlarmInfo, dwBufLen, pUser);
+                    }
+                }
                 log.warn("lCommand:{} 未实现", lCommand);
                 return false;
         }

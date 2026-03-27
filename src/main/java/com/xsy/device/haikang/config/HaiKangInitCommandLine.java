@@ -4,17 +4,20 @@ import com.xsy.device.config.BaseDeviceConfig;
 import com.xsy.device.haikang.sdk.callback.ExceptionCallback;
 import com.xsy.device.haikang.sdk.lib.HCNetSDK;
 import com.xsy.device.haikang.sdk.lib.Module;
+import com.xsy.device.haikang.service.HaiKangBaseService;
 import com.xsy.device.haikang.service.HaiKangCarService;
 import com.xsy.device.haikang.service.HaiKangPeopleService;
 import com.xsy.device.haikang.service.HaiKangServiceContext;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.DependsOn;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -24,12 +27,14 @@ import java.util.Set;
 @Slf4j
 @Order(Ordered.LOWEST_PRECEDENCE - 2)
 @Component
+@DependsOn({"haiKangCommonDeviceConfigs", "haiKangCarDeviceConfigs", "haiKangPeopleDeviceConfigs"})
 public class HaiKangInitCommandLine implements DisposableBean {
     private final HaiKangServiceContext haiKangServiceContext;
 
     public HaiKangInitCommandLine(@Autowired(required = false) HaiKangPeopleService haiKangPeopleService,
-                                  @Autowired(required = false) HaiKangCarService haiKangCarService) {
-        this.haiKangServiceContext = new HaiKangServiceContext(haiKangPeopleService, haiKangCarService);
+                                  @Autowired(required = false) HaiKangCarService haiKangCarService,
+                                  @Autowired(required = false) List<HaiKangBaseService> haiKangBaseServices) {
+        this.haiKangServiceContext = new HaiKangServiceContext(haiKangPeopleService, haiKangCarService, haiKangBaseServices);
     }
 
     @PostConstruct
@@ -45,6 +50,7 @@ public class HaiKangInitCommandLine implements DisposableBean {
         Module.setMessCallback(haiKangServiceContext);
         // 启动时读取配置文件中设备配置,后续也可以通过 DeviceConfigService的login,logout方法动态调整设备
         Set<BaseDeviceConfig> configs = HaiKangServiceContext.getConfigs();
+        log.debug("login configs:{}", configs);
         for (BaseDeviceConfig config : configs) {
             try {
                 haiKangServiceContext.login(config);
@@ -58,6 +64,7 @@ public class HaiKangInitCommandLine implements DisposableBean {
     @Override
     public void destroy() throws Exception {
         Set<BaseDeviceConfig> configs = HaiKangServiceContext.getConfigs();
+        log.debug("logout configs:{}", configs);
         for (BaseDeviceConfig config : configs) {
             try {
                 haiKangServiceContext.logout(config);
