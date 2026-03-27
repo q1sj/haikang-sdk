@@ -121,7 +121,7 @@ public abstract class HaiKangPeopleService implements DeviceConfigService<HaiKan
         int userId = pAlarmer.lUserID;
         HaiKangPeopleDeviceConfig deviceConfig = HaiKangPeopleDeviceConfigs.get(userId);
         if (deviceConfig == null) {
-            log.warn("userId:{} 未获取到设备配置信息", pAlarmer.lUserID);
+            log.warn("userId:{} 未获取到客流设备配置信息", pAlarmer.lUserID);
             return true;
         }
         String ip = deviceConfig.getIp();

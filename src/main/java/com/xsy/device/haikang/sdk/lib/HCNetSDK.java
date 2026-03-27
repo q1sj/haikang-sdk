@@ -6761,7 +6761,7 @@ DVR实现巡航数据结构
         public byte[] byRes = new byte[128];      // 保留
     }
     //TPS实时过车数据上传
-    public static class NET_DVR_TPS_REAL_TIME_INFO extends Structure {
+    public static class NET_DVR_TPS_REAL_TIME_INFO extends SdkStructure {
         public int dwSize;          // 结构体大小
         public int dwChan;//通道号
         public NET_DVR_TIME_V30 struTime;    //检测时间
@@ -6774,7 +6774,7 @@ DVR实现巡航数据结构
         public byte[] byRes = new byte[8];       // 保留
     }
     //实时信息
-    public static class NET_DVR_TPS_PARAM extends Structure {
+    public static class NET_DVR_TPS_PARAM extends SdkStructure {
         public byte byStart;          // 开始码
         public byte byCMD;         // 命令号，01-进入指令，02-离开指令，03-拥堵状态指令(为03时，只有byLaneState和byQueueLen有效)，04-多线圈状态（为04时，wLoopState和wStateMask有效，表示byLane车道上多个线圈的过车状态）
         public short wSpaceHeadway;        //车头间距，以米来计算

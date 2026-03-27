@@ -117,7 +117,7 @@ public abstract class HaiKangCarService implements DeviceConfigService<HaiKangCa
         }
         HaiKangCarDeviceConfig haiKangCarDeviceConfig = HaiKangCarDeviceConfigs.get(pAlarmer.lUserID);
         if (haiKangCarDeviceConfig == null) {
-            log.warn("userId:{} 未获取到设备配置信息", pAlarmer.lUserID);
+            log.warn("userId:{} 未获取到卡口设备配置信息", pAlarmer.lUserID);
             return true;
         }
 
